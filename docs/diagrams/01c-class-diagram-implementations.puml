@@ -1,0 +1,91 @@
+@startuml 01c-class-diagram-implementations
+title To-Do List — Class Diagram: implementations and exceptions
+' Members and arrows are compared with the code by ClassDiagramTest.
+' The entities and value objects are drawn in full in 00-domain-model.
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam packageStyle rectangle
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #4A6FA5
+skinparam ArrowColor #2C4A73
+hide empty members
+hide circle
+
+package repository #FDF6E8 {
+  interface UserRepository <<interface>>
+  interface TaskListRepository <<interface>>
+  interface TaskRepository <<interface>>
+  interface TaskCounts <<interface>>
+  class DataAccessException <<exception>>
+}
+
+package service #EEF3FB {
+  interface PasswordHasher <<interface>>
+  class NotFoundException <<exception>>
+  class NotLoggedInException <<exception>>
+}
+
+package repository.memory #F4F4F4 {
+  class InMemoryUserRepository {
+    - lastId: long
+    - users: Map<UserId, User>
+    + findByUsername(Username): Optional<User>
+    + nextId(): UserId
+    + save(User): void
+  }
+  class InMemoryTaskListRepository {
+    - lastId: long
+    - lists: Map<ListId, TaskList>
+    + delete(ListId): void
+    + findByOwner(UserId): List<TaskList>
+    + findOwned(ListId, UserId): Optional<TaskList>
+    + nextId(): ListId
+    + save(TaskList): void
+  }
+  class InMemoryTaskRepository {
+    - lastId: long
+    - tasks: Map<TaskId, Task>
+    + countAll(ListId): long
+    + countOpen(ListId): long
+    + delete(TaskId): void
+    + findById(TaskId): Optional<Task>
+    + findByList(ListId): List<Task>
+    + nextId(): TaskId
+    + save(Task): void
+  }
+}
+
+package security #F4F4F4 {
+  class Pbkdf2PasswordHasher {
+    - random: SecureRandom
+    + hash(Password): PasswordHash
+    + matches(String, PasswordHash): boolean
+  }
+}
+
+package model #EFF7EF {
+  class User <<entity>>
+  class TaskList <<entity>>
+  class Task <<entity>>
+  class TodoException <<exception>>
+  class RuleViolationException <<exception>>
+}
+
+InMemoryUserRepository .up.|> UserRepository
+InMemoryTaskListRepository .up.|> TaskListRepository
+InMemoryTaskRepository .up.|> TaskRepository
+InMemoryTaskRepository .up.|> TaskCounts
+Pbkdf2PasswordHasher .up.|> PasswordHasher
+
+InMemoryUserRepository "1" o--> "0..*" User
+InMemoryTaskListRepository "1" o--> "0..*" TaskList
+InMemoryTaskRepository "1" o--> "0..*" Task
+
+RuleViolationException --|> TodoException
+NotFoundException --|> TodoException
+NotLoggedInException --|> TodoException
+DataAccessException --|> TodoException
+@enduml

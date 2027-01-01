@@ -1,0 +1,95 @@
+@startuml 01b-class-diagram-cli
+title To-Do List — Class Diagram: command line
+' Members and arrows are compared with the code by ClassDiagramTest.
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam packageStyle rectangle
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #4A6FA5
+skinparam ArrowColor #2C4A73
+hide empty members
+hide circle
+
+package cli #F3EEFA {
+  class TodoCli {
+    - accounts: AccountService
+    - console: Console
+    - sections: List<MenuSection>
+    + run(): void
+  }
+  interface MenuSection <<interface>> {
+    + items(): List<MenuItem>
+  }
+  class MenuItem <<record>> {
+    - action: Runnable
+    - needsLogin: boolean
+    - number: int
+    - title: String
+  }
+  class AccountMenu {
+    - accounts: AccountService
+    - console: Console
+    + items(): List<MenuItem>
+  }
+  class ListMenu {
+    - console: Console
+    - lists: TaskListService
+    + items(): List<MenuItem>
+  }
+  class TaskMenu {
+    - console: Console
+    - lists: TaskListService
+    - overdue: OverdueService
+    - tasks: TaskService
+    + items(): List<MenuItem>
+  }
+  class Console {
+    - input: BufferedReader
+    - output: PrintStream
+    ~ ask(String): String
+    ~ show(String): void
+  }
+  class InputParser <<utility>> {
+    ~ {static} choice(String): String
+    ~ {static} deadline(String): Optional<LocalDate>
+    ~ {static} deadlineChange(String): DeadlineChange
+    ~ {static} listId(String): ListId
+    ~ {static} priority(String): Priority
+    ~ {static} status(String): TaskStatus
+    ~ {static} taskId(String): TaskId
+  }
+  class TaskText <<utility>> {
+    ~ {static} of(Task): String
+  }
+}
+
+package service #EEF3FB {
+  class AccountService
+  class TaskListService
+  class TaskService
+  class OverdueService
+}
+
+TodoCli "1" --> "1..*" MenuSection
+TodoCli --> AccountService
+TodoCli --> Console
+MenuSection ..> MenuItem : lists
+AccountMenu ..|> MenuSection
+ListMenu ..|> MenuSection
+TaskMenu ..|> MenuSection
+AccountMenu --> Console
+ListMenu --> Console
+TaskMenu --> Console
+AccountMenu --> AccountService
+ListMenu --> TaskListService
+TaskMenu --> TaskListService
+TaskMenu --> TaskService
+TaskMenu --> OverdueService
+TodoCli ..> InputParser
+ListMenu ..> InputParser
+TaskMenu ..> InputParser
+TaskMenu ..> TaskText
+@enduml
