@@ -2,20 +2,22 @@ package ir.aut.todo.diagrams;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import ir.aut.todo.model.ListId;
 import ir.aut.todo.model.Priority;
 import ir.aut.todo.model.Task;
 import ir.aut.todo.model.TaskList;
 import ir.aut.todo.model.TaskStatus;
 import ir.aut.todo.model.User;
+import ir.aut.todo.model.UserId;
 import ir.aut.todo.model.Username;
 import ir.aut.todo.repository.memory.InMemoryTaskListRepository;
 import ir.aut.todo.repository.memory.InMemoryTaskRepository;
 import ir.aut.todo.repository.memory.InMemoryUserRepository;
 import ir.aut.todo.security.Pbkdf2PasswordHasher;
 import ir.aut.todo.service.AccountService;
-import ir.aut.todo.service.TaskReportService;
 import ir.aut.todo.service.Session;
 import ir.aut.todo.service.TaskListService;
+import ir.aut.todo.service.TaskReportService;
 import ir.aut.todo.service.TaskService;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -67,7 +69,7 @@ class ObjectDiagramTest {
         User sara = users.findByUsername(new Username("sara")).orElseThrow();
 
         assertEquals(List.of(
-                "id = UserId(" + sara.id().value() + ")",
+                "id = " + text(sara.id()),
                 "username = Username(\"" + sara.username().value() + "\")",
                 "passwordHash = PasswordHash(\"…\")"), drawn("user1"));
         assertEquals(values(home), drawn("list1"));
@@ -82,15 +84,22 @@ class ObjectDiagramTest {
                 overdue.viewOverdueTasks().stream().map(item -> item.task()).toList());
     }
 
+    private static String text(UserId id) {
+        return "UserId(" + id.value() + ")";
+    }
+
+    private static String text(ListId id) {
+        return "ListId(" + text(id.owner()) + ", " + id.number() + ")";
+    }
+
     private static List<String> values(TaskList list) {
-        return List.of("id = ListId(" + list.id().value() + ")",
-                "ownerId = UserId(" + list.ownerId().value() + ")",
+        return List.of("id = " + text(list.id()),
                 "name = ListName(\"" + list.name().value() + "\")");
     }
 
     private static List<String> values(Task task) {
-        return List.of("id = TaskId(" + task.id().value() + ")",
-                "listId = ListId(" + task.listId().value() + ")",
+        return List.of("id = TaskId(" + text(task.id().owner()) + ", " + task.id().number() + ")",
+                "listId = " + text(task.listId()),
                 "title = TaskTitle(\"" + task.title().value() + "\")",
                 "priority = " + task.priority(),
                 "deadline = " + task.deadline().map(d -> "Deadline(" + d.date() + ")")

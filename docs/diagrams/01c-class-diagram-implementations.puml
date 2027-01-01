@@ -37,23 +37,23 @@ package repository.memory #F4F4F4 {
     + save(User): void
   }
   class InMemoryTaskListRepository {
-    - lastId: long
+    - lastNumbers: Map<UserId, Long>
     - lists: Map<ListId, TaskList>
     + delete(ListId): void
     + findByOwner(UserId): List<TaskList>
     + findOwned(ListId, UserId): Optional<TaskList>
-    + nextId(): ListId
+    + nextId(UserId): ListId
     + save(TaskList): void
   }
   class InMemoryTaskRepository {
-    - lastId: long
+    - lastNumbers: Map<UserId, Long>
     - tasks: Map<TaskId, Task>
     + countAll(ListId): long
     + countOpen(ListId): long
     + delete(TaskId): void
     + findById(TaskId): Optional<Task>
     + findByList(ListId): List<Task>
-    + nextId(): TaskId
+    + nextId(UserId): TaskId
     + save(Task): void
   }
 }

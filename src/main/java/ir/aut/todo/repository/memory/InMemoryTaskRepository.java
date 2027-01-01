@@ -3,6 +3,7 @@ package ir.aut.todo.repository.memory;
 import ir.aut.todo.model.ListId;
 import ir.aut.todo.model.Task;
 import ir.aut.todo.model.TaskId;
+import ir.aut.todo.model.UserId;
 import ir.aut.todo.repository.TaskCounts;
 import ir.aut.todo.repository.TaskRepository;
 import java.util.Comparator;
@@ -17,11 +18,11 @@ import java.util.Optional;
 public final class InMemoryTaskRepository implements TaskRepository, TaskCounts {
 
     private final Map<TaskId, Task> tasks = new HashMap<>();
-    private long lastId;
+    private final Map<UserId, Long> lastNumbers = new HashMap<>();
 
     @Override
-    public TaskId nextId() {
-        return new TaskId(++lastId);
+    public TaskId nextId(UserId owner) {
+        return new TaskId(owner, lastNumbers.merge(owner, 1L, Long::sum));
     }
 
     @Override
@@ -38,7 +39,7 @@ public final class InMemoryTaskRepository implements TaskRepository, TaskCounts 
     public List<Task> findByList(ListId listId) {
         return tasks.values().stream()
                 .filter(task -> task.listId().equals(listId))
-                .sorted(Comparator.comparing(task -> task.id().value()))
+                .sorted(Comparator.comparing(task -> task.id().number()))
                 .toList();
     }
 

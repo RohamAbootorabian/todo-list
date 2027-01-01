@@ -54,13 +54,13 @@ final class DemoData {
     }
 
     private ListId list(UserId owner, String name) {
-        TaskList list = new TaskList(lists.nextId(), owner, new ListName(name));
+        TaskList list = new TaskList(lists.nextId(owner), new ListName(name));
         lists.save(list);
         return list.id();
     }
 
     private Task task(ListId list, String title, Priority priority, LocalDate deadline) {
-        Task task = Task.create(tasks.nextId(), list, new TaskTitle(title), priority,
+        Task task = Task.create(tasks.nextId(list.owner()), list, new TaskTitle(title), priority,
                 Optional.of(new Deadline(deadline)));
         tasks.save(task);
         return task;

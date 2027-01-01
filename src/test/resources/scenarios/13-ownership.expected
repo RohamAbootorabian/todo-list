@@ -146,10 +146,10 @@ Error: Item not found
 7) Log out
 0) Exit
 Choice: 
-# علی از داخل فهرست خودش هم به کار سارا نمی‌رسد
+# فهرست خود علی هم شمارهٔ ۱ می‌گیرد و خالی است؛ علی به کار سارا نمی‌رسد
 « 2
 List name: « خانه
-List 2 created.
+List 1 created.
 
 --- Your lists | User: ali ---
 1) View lists
@@ -161,7 +161,7 @@ List 2 created.
 7) Log out
 0) Exit
 Choice: « 4
-List id: « 2
+List id: « 1
 
 --- Tasks of list: خانه | User: ali ---
 1) View tasks

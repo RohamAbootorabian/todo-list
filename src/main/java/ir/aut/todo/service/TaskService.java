@@ -39,7 +39,7 @@ public final class TaskService {
         TaskList list = ownedList(listId);
         TaskTitle taskTitle = new TaskTitle(title);
         Optional<Deadline> checked = deadline.map(date -> Deadline.notBefore(date, today()));
-        Task task = Task.create(tasks.nextId(), list.id(), taskTitle, priority, checked);
+        Task task = Task.create(tasks.nextId(list.ownerId()), list.id(), taskTitle, priority, checked);
         tasks.save(task);
         return task;
     }
@@ -51,30 +51,35 @@ public final class TaskService {
     /**
      * Gives one of the current user's tasks.
      *
-     * @throws NotFoundException if it does not exist or is in someone else's list
+     * @param number the number of the task among the user's own
+     * @throws NotFoundException if the user has no task with this number
      */
-    public Task getTask(TaskId id) {
-        session.requireUser();
-        Task task = tasks.findById(id).orElseThrow(NotFoundException::new);
-        ownedList(task.listId());
-        return task;
+    public Task getTask(long number) {
+        return ownedTask(new TaskId(session.requireUser(), number));
     }
 
     /** Applies all the changes, or none of them when one is refused. */
     public Task editTask(TaskId id, TaskEdit edit) {
-        Task edited = getTask(id).edit(edit, today());
+        Task edited = ownedTask(id).edit(edit, today());
         tasks.save(edited);
         return edited;
     }
 
     public Task changeStatus(TaskId id, TaskStatus status) {
-        Task changed = getTask(id).changeStatus(status);
+        Task changed = ownedTask(id).changeStatus(status);
         tasks.save(changed);
         return changed;
     }
 
     public void deleteTask(TaskId id) {
-        tasks.delete(getTask(id).id());
+        tasks.delete(ownedTask(id).id());
+    }
+
+    private Task ownedTask(TaskId id) {
+        session.requireUser();
+        Task task = tasks.findById(id).orElseThrow(NotFoundException::new);
+        ownedList(task.listId());
+        return task;
     }
 
     private TaskList ownedList(ListId id) {

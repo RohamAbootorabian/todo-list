@@ -22,15 +22,15 @@ activate TodoCli
 TodoCli -> ListMenu : deleteList()
 activate ListMenu
 User <-- ListMenu : "List id"
-User -> ListMenu : id
-ListMenu -> TaskListService : deleteList(id)
+User -> ListMenu : number
+ListMenu -> TaskListService : deleteList(number)
 activate TaskListService
 TaskListService -> Session : requireUser()
 TaskListService <-- Session : userId
 TaskListService -> TaskListRepository : findOwned(id, userId)
 TaskListService <-- TaskListRepository : Optional<TaskList>
 
-alt empty: the list is missing or someone else's
+alt empty: the user has no list with this number
   TodoCli <-- TaskListService : NotFoundException
   User <-- TodoCli : "Item not found"
 else found

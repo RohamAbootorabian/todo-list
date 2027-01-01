@@ -16,11 +16,11 @@ import java.util.Optional;
 public final class InMemoryTaskListRepository implements TaskListRepository {
 
     private final Map<ListId, TaskList> lists = new HashMap<>();
-    private long lastId;
+    private final Map<UserId, Long> lastNumbers = new HashMap<>();
 
     @Override
-    public ListId nextId() {
-        return new ListId(++lastId);
+    public ListId nextId(UserId owner) {
+        return new ListId(owner, lastNumbers.merge(owner, 1L, Long::sum));
     }
 
     @Override
@@ -37,7 +37,7 @@ public final class InMemoryTaskListRepository implements TaskListRepository {
     public List<TaskList> findByOwner(UserId owner) {
         return lists.values().stream()
                 .filter(list -> list.isOwnedBy(owner))
-                .sorted(Comparator.comparing(list -> list.id().value()))
+                .sorted(Comparator.comparing(list -> list.id().number()))
                 .toList();
     }
 

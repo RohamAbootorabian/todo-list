@@ -32,7 +32,7 @@ public final class ListMenu implements MenuSection {
 
     private void createList() {
         TaskList list = lists.createList(console.ask("List name"));
-        console.show("List " + list.id().value() + " created.");
+        console.show("List " + list.id().number() + " created.");
     }
 
     private void viewLists() {
@@ -41,18 +41,18 @@ public final class ListMenu implements MenuSection {
             console.show("You have no lists yet.");
         }
         for (ListOverview overview : overviews) {
-            console.show("[" + overview.list().id().value() + "] "
+            console.show("[" + overview.list().id().number() + "] "
                     + overview.list().name().value()
                     + " | Remaining tasks: " + overview.openTasks());
         }
     }
 
     private void deleteList() {
-        lists.deleteList(InputParser.listId(console.ask("List id")));
+        lists.deleteList(InputParser.id(console.ask("List id")));
         console.show("List deleted.");
     }
 
     private void openList() {
-        openedList.open(lists.getList(InputParser.listId(console.ask("List id"))));
+        openedList.open(lists.getList(InputParser.id(console.ask("List id"))));
     }
 }

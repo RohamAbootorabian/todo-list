@@ -79,10 +79,9 @@ package cli #F3EEFA {
     ~ {static} choice(String): String
     ~ {static} deadline(String): Optional<LocalDate>
     ~ {static} deadlineChange(String): DeadlineChange
-    ~ {static} listId(String): ListId
+    ~ {static} id(String): long
     ~ {static} priority(String): Priority
     ~ {static} status(String): TaskStatus
-    ~ {static} taskId(String): TaskId
   }
   class TaskText <<utility>> {
     ~ {static} of(Task): String
