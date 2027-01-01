@@ -1,0 +1,230 @@
+{
+ "domain": {
+  "name": "محدودیت مشترک ۴ تا ۱۲ — شناسهٔ متعلق به فرد دیگر",
+  "actors": {
+   "Person": "<svg viewBox=\"0 0 24 26\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 5.9c1.16 0 2.1.94 2.1 2.1s-.94 2.1-2.1 2.1S9.9 9.16 9.9 8s.94-2.1 2.1-2.1m0 9c2.97 0 6.1 1.46 6.1 2.1v1.1H5.9V17c0-.64 3.13-2.1 6.1-2.1M12 4C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z\"/><path d=\"M0 0h24v24H0z\" fill=\"none\"/></svg>",
+   "System": "<svg viewBox=\"0 0 24 26\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20,18c1.1,0,2-0.9,2-2V6c0-1.1-0.9-2-2-2H4C2.9,4,2,4.9,2,6v10c0,1.1,0.9,2,2,2H0v2h24v-2H20z M4,6h16v10H4V6z\"/></svg>"
+  },
+  "workObjects": {
+   "Folder": "<svg viewBox=\"0 0 24 26\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"none\" d=\"M0,0h24v24H0V0z\"/><path d=\"M9.17,6l2,2H20v10L4,18V6H9.17 M10,4H4C2.9,4,2.01,4.9,2.01,6L2,18c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V8c0-1.1-0.9-2-2-2 h-8L10,4L10,4z\"/></svg>",
+   "Account-Tree": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0IDI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9ImJsYWNrIiB3aWR0aD0iNDhweCIgaGVpZ2h0PSI0OHB4Ij48cmVjdCBmaWxsPSJub25lIiBoZWlnaHQ9IjI0IiB3aWR0aD0iMjQiLz48cGF0aCBkPSJNMjIsMTFWM2gtN3YzSDlWM0gydjhoN1Y4aDJ2MTBoNHYzaDd2LThoLTd2M2gtMlY4aDJ2M0gyMnogTTcsOUg0VjVoM1Y5eiBNMTcsMTVoM3Y0aC0zVjE1eiBNMTcsNWgzdjRoLTNWNXoiLz48L3N2Zz4=",
+   "Info": "<svg height=\"48\" viewBox=\"0 0 24 26\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h24v24H0z\" fill=\"none\"/><path d=\"M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z\"/></svg>"
+  }
+ },
+ "dst": [
+  {
+   "type": "domainStory:actorPerson",
+   "name": "کاربر",
+   "id": "shape_3661",
+   "pickedColor": "black",
+   "x": 60,
+   "y": 230,
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "type": "domainStory:actorSystem",
+   "name": "سامانهٔ کارها",
+   "id": "shape_5357",
+   "pickedColor": "black",
+   "x": 1060,
+   "y": 230,
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "type": "domainStory:workObjectFolder",
+   "name": "شناسهٔ فهرست فرد دیگر",
+   "id": "shape_2323",
+   "pickedColor": "black",
+   "x": 560,
+   "y": 80,
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "type": "domainStory:workObjectAccount-Tree",
+   "name": "مالک فهرست با کاربر",
+   "id": "shape_2934",
+   "pickedColor": "black",
+   "x": 560,
+   "y": 230,
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "type": "domainStory:workObjectInfo",
+   "name": "پیام «مورد یافت نشد»",
+   "id": "shape_5748",
+   "pickedColor": "black",
+   "x": 560,
+   "y": 380,
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "type": "domainStory:activity",
+   "name": "می‌دهد",
+   "id": "connection_4319",
+   "pickedColor": "black",
+   "number": "1",
+   "waypoints": [
+    {
+     "original": {
+      "x": 135,
+      "y": 256
+     },
+     "x": 135,
+     "y": 256
+    },
+    {
+     "original": {
+      "x": 560,
+      "y": 129
+     },
+     "x": 560,
+     "y": 129
+    }
+   ],
+   "source": "shape_3661",
+   "target": "shape_2323",
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {},
+   "multipleNumberAllowed": false
+  },
+  {
+   "type": "domainStory:activity",
+   "name": "به",
+   "id": "connection_7359",
+   "pickedColor": "black",
+   "number": null,
+   "waypoints": [
+    {
+     "original": {
+      "x": 635,
+      "y": 129
+     },
+     "x": 635,
+     "y": 129
+    },
+    {
+     "original": {
+      "x": 1060,
+      "y": 256
+     },
+     "x": 1060,
+     "y": 256
+    }
+   ],
+   "source": "shape_2323",
+   "target": "shape_5357",
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "type": "domainStory:activity",
+   "name": "مقایسه می‌کند",
+   "id": "connection_1963",
+   "pickedColor": "black",
+   "number": "2",
+   "waypoints": [
+    {
+     "original": {
+      "x": 1060,
+      "y": 268
+     },
+     "x": 1060,
+     "y": 268
+    },
+    {
+     "original": {
+      "x": 635,
+      "y": 268
+     },
+     "x": 635,
+     "y": 268
+    }
+   ],
+   "source": "shape_5357",
+   "target": "shape_2934",
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {},
+   "multipleNumberAllowed": false
+  },
+  {
+   "type": "domainStory:activity",
+   "name": "نشان می‌دهد",
+   "id": "connection_4461",
+   "pickedColor": "black",
+   "number": "3",
+   "waypoints": [
+    {
+     "original": {
+      "x": 1060,
+      "y": 279
+     },
+     "x": 1060,
+     "y": 279
+    },
+    {
+     "original": {
+      "x": 635,
+      "y": 406
+     },
+     "x": 635,
+     "y": 406
+    }
+   ],
+   "source": "shape_5357",
+   "target": "shape_5748",
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {},
+   "multipleNumberAllowed": false
+  },
+  {
+   "type": "domainStory:activity",
+   "name": "به",
+   "id": "connection_3573",
+   "pickedColor": "black",
+   "number": null,
+   "waypoints": [
+    {
+     "original": {
+      "x": 560,
+      "y": 406
+     },
+     "x": 560,
+     "y": 406
+    },
+    {
+     "original": {
+      "x": 135,
+      "y": 279
+     },
+     "x": 135,
+     "y": 279
+    }
+   ],
+   "source": "shape_5748",
+   "target": "shape_3661",
+   "$type": "Element",
+   "di": {},
+   "$descriptor": {}
+  },
+  {
+   "info": "محدودیت مشترک ۴ تا ۱۲ — شناسهٔ متعلق به فرد دیگر"
+  },
+  {
+   "version": "2.0.1"
+  }
+ ]
+}
