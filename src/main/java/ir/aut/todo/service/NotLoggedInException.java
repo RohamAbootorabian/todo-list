@@ -8,6 +8,6 @@ import ir.aut.todo.model.TodoException;
 public class NotLoggedInException extends TodoException {
 
     public NotLoggedInException() {
-        super("ابتدا وارد حساب خود شوید.");
+        super("Log in first.");
     }
 }

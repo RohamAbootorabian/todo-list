@@ -9,6 +9,6 @@ import ir.aut.todo.model.TodoException;
 public class NotFoundException extends TodoException {
 
     public NotFoundException() {
-        super("مورد یافت نشد");
+        super("Item not found");
     }
 }

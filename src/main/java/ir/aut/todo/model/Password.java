@@ -11,11 +11,11 @@ public record Password(String value) {
 
     public Password {
         if (value == null || value.isBlank()) {
-            throw new RuleViolationException("رمز عبور الزامی است.");
+            throw new RuleViolationException("A password is required.");
         }
         if (value.codePointCount(0, value.length()) < MIN_LENGTH) {
-            throw new RuleViolationException("رمز عبور باید دست‌کم "
-                    + PersianDigits.of(MIN_LENGTH) + " نویسه داشته باشد.");
+            throw new RuleViolationException("The password must have at least "
+                    + MIN_LENGTH + " characters.");
         }
     }
 

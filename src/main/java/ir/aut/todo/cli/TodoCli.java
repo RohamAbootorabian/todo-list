@@ -48,12 +48,12 @@ public class TodoCli {
     /** Shows the menu and carries out choices until the user leaves or the input ends. */
     public void run() {
         try {
-            output.println("=== مدیریت کارهای روزانه ===");
+            output.println("=== To-Do List ===");
             boolean running = true;
             while (running) {
                 running = handleOneChoice();
             }
-            output.println("خدانگهدار.");
+            output.println("Goodbye.");
         } catch (EndOfInput end) {
             output.println();
         }
@@ -61,7 +61,7 @@ public class TodoCli {
 
     private boolean handleOneChoice() {
         showMenu();
-        String choice = toLatinDigits(ask("گزینه").strip());
+        String choice = toLatinDigits(ask("Choice").strip());
         try {
             switch (choice) {
                 case "1" -> register();
@@ -79,68 +79,68 @@ public class TodoCli {
                 case "0" -> {
                     return false;
                 }
-                default -> output.println("خطا: گزینه نامعتبر است.");
+                default -> output.println("Error: there is no such option.");
             }
         } catch (TodoException refusal) {
-            output.println("خطا: " + refusal.getMessage());
+            output.println("Error: " + refusal.getMessage());
         }
         return true;
     }
 
     private void showMenu() {
         output.println();
-        output.println("کاربر: "
-                + service.currentUsername().map(name -> name.value()).orElse("مهمان"));
-        output.println("1) ثبت‌نام   2) ورود   3) خروج از حساب");
-        output.println("4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست");
-        output.println("7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   "
-                + "10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده");
-        output.println("0) پایان برنامه");
+        output.println("User: "
+                + service.currentUsername().map(name -> name.value()).orElse("guest"));
+        output.println("1) Register   2) Log in   3) Log out");
+        output.println("4) Create list   5) View lists   6) Delete list");
+        output.println("7) Add task   8) View tasks   9) Edit task   "
+                + "10) Change status   11) Delete task   12) Overdue tasks");
+        output.println("0) Exit");
     }
 
     // ---- account -------------------------------------------------------------------
 
     private void register() {
-        String username = ask("نام کاربری");
-        service.register(username, ask("رمز عبور (دست‌کم ۸ نویسه)"));
-        output.println("حساب ساخته شد. اکنون وارد شوید.");
+        String username = ask("Username");
+        service.register(username, ask("Password (at least 8 characters)"));
+        output.println("Account created. You can log in now.");
     }
 
     private void logIn() {
-        String username = ask("نام کاربری");
-        service.logIn(username, ask("رمز عبور"));
-        output.println("وارد شدید.");
+        String username = ask("Username");
+        service.logIn(username, ask("Password"));
+        output.println("You are logged in.");
     }
 
     private void logOut() {
         service.logOut();
-        output.println("از حساب خارج شدید.");
+        output.println("You are logged out.");
     }
 
     // ---- lists ---------------------------------------------------------------------
 
     private void createList() {
         requireLogin();
-        TaskList list = service.createList(ask("نام فهرست"));
-        output.println("فهرست با شناسهٔ " + list.id().value() + " ساخته شد.");
+        TaskList list = service.createList(ask("List name"));
+        output.println("List " + list.id().value() + " created.");
     }
 
     private void viewLists() {
         List<ListOverview> overviews = service.viewLists();
         if (overviews.isEmpty()) {
-            output.println("هنوز فهرستی ندارید.");
+            output.println("You have no lists yet.");
         }
         for (ListOverview overview : overviews) {
             output.println("[" + overview.list().id().value() + "] "
                     + overview.list().name().value()
-                    + " | کارهای باقی‌مانده: " + overview.openTasks());
+                    + " | Remaining tasks: " + overview.openTasks());
         }
     }
 
     private void deleteList() {
         requireLogin();
         service.deleteList(askListId());
-        output.println("فهرست حذف شد.");
+        output.println("List deleted.");
     }
 
     // ---- tasks ---------------------------------------------------------------------
@@ -148,19 +148,19 @@ public class TodoCli {
     private void addTask() {
         requireLogin();
         ListId listId = service.getList(askListId()).id();
-        String title = ask("عنوان");
-        String priority = ask("اولویت (1 کم، 2 متوسط، 3 زیاد)");
-        String deadline = ask("مهلت به شکل YYYY-MM-DD (خالی: بدون مهلت)");
+        String title = ask("Title");
+        String priority = ask("Priority (1 low, 2 medium, 3 high)");
+        String deadline = ask("Deadline as YYYY-MM-DD (blank: no deadline)");
         Task task = service.addTask(listId, title, parsePriority(priority),
                 deadline.isBlank() ? Optional.empty() : Optional.of(parseDate(deadline)));
-        output.println("کار با شناسهٔ " + task.id().value() + " افزوده شد.");
+        output.println("Task " + task.id().value() + " added.");
     }
 
     private void viewTasks() {
         requireLogin();
         List<Task> tasks = service.viewTasks(askListId());
         if (tasks.isEmpty()) {
-            output.println("این فهرست خالی است.");
+            output.println("This list is empty.");
         }
         for (Task task : tasks) {
             output.println(describe(task));
@@ -171,44 +171,44 @@ public class TodoCli {
         requireLogin();
         Task task = service.getTask(askTaskId());
         output.println(describe(task));
-        String title = ask("عنوان تازه (خالی: بدون تغییر)");
-        String priority = ask("اولویت تازه (1 کم، 2 متوسط، 3 زیاد؛ خالی: بدون تغییر)");
-        String deadline = ask("مهلت تازه به شکل YYYY-MM-DD (خالی: بدون تغییر، -: حذف مهلت)");
+        String title = ask("New title (blank: no change)");
+        String priority = ask("New priority (1 low, 2 medium, 3 high; blank: no change)");
+        String deadline = ask("New deadline as YYYY-MM-DD (blank: no change, -: remove it)");
         TaskEdit edit = new TaskEdit(
                 title.isEmpty() ? Optional.empty() : Optional.of(new TaskTitle(title)),
                 priority.isBlank() ? Optional.empty() : Optional.of(parsePriority(priority)),
                 parseDeadlineChange(deadline));
-        output.println("ویرایش شد: " + describe(service.editTask(task.id(), edit)));
+        output.println("Saved: " + describe(service.editTask(task.id(), edit)));
     }
 
     private void changeStatus() {
         requireLogin();
         TaskId id = service.getTask(askTaskId()).id();
-        String status = ask("وضعیت تازه (1 انجام‌شده، 2 انجام‌نشده)");
+        String status = ask("New status (1 done, 2 not done)");
         service.changeStatus(id, parseStatus(status));
-        output.println("وضعیت کار تغییر کرد.");
+        output.println("Status changed.");
     }
 
     private void deleteTask() {
         requireLogin();
         Task task = service.getTask(askTaskId());
         output.println(describe(task));
-        String answer = toLatinDigits(ask("این کار حذف شود؟ (1 بله، 2 خیر)").strip());
+        String answer = toLatinDigits(ask("Delete this task? (1 yes, 2 no)").strip());
         if (answer.equals("1")) {
             service.deleteTask(task.id());
-            output.println("کار حذف شد.");
+            output.println("Task deleted.");
         } else {
-            output.println("حذف انجام نشد؛ کار در فهرست ماند.");
+            output.println("Not deleted; the task stays in the list.");
         }
     }
 
     private void viewOverdueTasks() {
         List<OverdueTask> overdue = service.viewOverdueTasks();
         if (overdue.isEmpty()) {
-            output.println("کار عقب‌افتاده‌ای ندارید.");
+            output.println("You have no overdue tasks.");
         }
         for (OverdueTask item : overdue) {
-            output.println(describe(item.task()) + " | فهرست: " + item.listName().value());
+            output.println(describe(item.task()) + " | List: " + item.listName().value());
         }
     }
 
@@ -223,17 +223,17 @@ public class TodoCli {
 
     private String describe(Task task) {
         return "[" + task.id().value() + "] " + task.title().value()
-                + " | اولویت: " + task.priority().label()
-                + " | مهلت: " + task.deadline().map(d -> d.date().toString()).orElse("بدون مهلت")
-                + " | وضعیت: " + task.status().label();
+                + " | Priority: " + task.priority().label()
+                + " | Deadline: " + task.deadline().map(d -> d.date().toString()).orElse("no deadline")
+                + " | Status: " + task.status().label();
     }
 
     private ListId askListId() {
-        return new ListId(parseId(ask("شناسهٔ فهرست")));
+        return new ListId(parseId(ask("List id")));
     }
 
     private TaskId askTaskId() {
-        return new TaskId(parseId(ask("شناسهٔ کار")));
+        return new TaskId(parseId(ask("Task id")));
     }
 
     private long parseId(String typed) {
@@ -249,7 +249,7 @@ public class TodoCli {
             case "1" -> Priority.LOW;
             case "2" -> Priority.MEDIUM;
             case "3" -> Priority.HIGH;
-            default -> throw new RuleViolationException("اولویت باید کم، متوسط یا زیاد باشد.");
+            default -> throw new RuleViolationException("The priority must be low, medium or high.");
         };
     }
 
@@ -257,7 +257,7 @@ public class TodoCli {
         return switch (toLatinDigits(typed.strip())) {
             case "1" -> TaskStatus.DONE;
             case "2" -> TaskStatus.OPEN;
-            default -> throw new RuleViolationException("وضعیت باید انجام‌شده یا انجام‌نشده باشد.");
+            default -> throw new RuleViolationException("The status must be done or not done.");
         };
     }
 
@@ -275,7 +275,7 @@ public class TodoCli {
         try {
             return LocalDate.parse(toLatinDigits(typed.strip()));
         } catch (DateTimeParseException invalid) {
-            throw new RuleViolationException("تاریخ نامعتبر است؛ نمونهٔ درست: 2027-03-21");
+            throw new RuleViolationException("Not a valid date; write it like 2027-03-21.");
         }
     }
 

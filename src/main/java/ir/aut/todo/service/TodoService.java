@@ -50,7 +50,7 @@ public class TodoService {
         Username name = new Username(username);
         Password chosen = new Password(password);
         if (users.containsKey(name)) {
-            throw new RuleViolationException("این نام کاربری قبلاً ثبت شده است.");
+            throw new RuleViolationException("This username is already taken.");
         }
         users.put(name, new User(new UserId(users.size() + 1), name, PasswordHash.of(chosen)));
     }
@@ -59,7 +59,7 @@ public class TodoService {
         requireGuest();
         User user = users.get(new Username(username));
         if (user == null || !user.passwordHash().matches(password)) {
-            throw new RuleViolationException("نام کاربری یا رمز عبور نادرست است.");
+            throw new RuleViolationException("Wrong username or password.");
         }
         currentUser = user;
     }
@@ -80,7 +80,7 @@ public class TodoService {
         ListName listName = new ListName(name);
         for (TaskList list : lists.values()) {
             if (list.isOwnedBy(owner) && list.name().equals(listName)) {
-                throw new RuleViolationException("فهرستی با این نام دارید.");
+                throw new RuleViolationException("You already have a list with this name.");
             }
         }
         TaskList list = new TaskList(new ListId(++lastListId), owner, listName);
@@ -112,7 +112,7 @@ public class TodoService {
     public void deleteList(ListId id) {
         TaskList list = getList(id);
         if (!tasksIn(list.id()).isEmpty()) {
-            throw new RuleViolationException("فهرست خالی نیست؛ ابتدا همهٔ کارهای آن را حذف کنید.");
+            throw new RuleViolationException("The list is not empty; delete all of its tasks first.");
         }
         lists.remove(list.id());
     }
@@ -178,7 +178,7 @@ public class TodoService {
 
     private void requireGuest() {
         if (currentUser != null) {
-            throw new RuleViolationException("ابتدا از حساب فعلی خارج شوید.");
+            throw new RuleViolationException("Log out of the current account first.");
         }
     }
 
