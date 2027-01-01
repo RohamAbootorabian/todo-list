@@ -1,0 +1,133 @@
+@startuml 00-domain-model
+title To-Do List — Domain Model
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor<<entity>> #EEF3FB
+  BorderColor<<entity>> #4A6FA5
+  BackgroundColor<<value object>> #FDF6E8
+  BorderColor<<value object>> #C99A2E
+  BackgroundColor<<enumeration>> #EFF7EF
+  BorderColor<<enumeration>> #5B9A5B
+}
+hide empty members
+hide circle
+
+class User <<entity>> {
+  - id: UserId
+  - username: Username
+  - passwordHash: PasswordHash
+  + id(): UserId
+  + username(): Username
+  + passwordHash(): PasswordHash
+}
+
+class TaskList <<entity>> {
+  - id: ListId
+  - ownerId: UserId
+  - name: ListName
+  + id(): ListId
+  + ownerId(): UserId
+  + name(): ListName
+  + isOwnedBy(UserId): boolean
+}
+
+class Task <<entity>> {
+  - id: TaskId
+  - listId: ListId
+  - title: TaskTitle
+  - priority: Priority
+  - deadline: Optional<Deadline>
+  - status: TaskStatus
+  + {static} create(TaskId, ListId, TaskTitle, Priority, Optional<Deadline>): Task
+  + id(): TaskId
+  + listId(): ListId
+  + title(): TaskTitle
+  + priority(): Priority
+  + deadline(): Optional<Deadline>
+  + status(): TaskStatus
+  + isOpen(): boolean
+  + isOverdue(LocalDate): boolean
+  + edit(TaskEdit, LocalDate): Task
+  + changeStatus(TaskStatus): Task
+}
+
+class UserId <<value object>> {
+  - value: long
+}
+class ListId <<value object>> {
+  - value: long
+}
+class TaskId <<value object>> {
+  - value: long
+}
+class Username <<value object>> {
+  - value: String
+}
+class Password <<value object>> {
+  - value: String
+}
+class PasswordHash <<value object>> {
+  - value: String
+}
+class ListName <<value object>> {
+  - value: String
+}
+class TaskTitle <<value object>> {
+  - value: String
+}
+class Deadline <<value object>> {
+  - date: LocalDate
+  + {static} notBefore(LocalDate, LocalDate): Deadline
+  + isBefore(LocalDate): boolean
+}
+class TaskEdit <<value object>> {
+  - title: Optional<TaskTitle>
+  - priority: Optional<Priority>
+  - deadline: DeadlineChange
+}
+interface DeadlineChange <<value object>> {
+  + {static} keep(): DeadlineChange
+  + {static} remove(): DeadlineChange
+  + {static} replaceWith(LocalDate): DeadlineChange
+  + applyTo(Optional<Deadline>, LocalDate): Optional<Deadline>
+}
+enum Priority <<enumeration>> {
+  LOW
+  MEDIUM
+  HIGH
+}
+enum TaskStatus <<enumeration>> {
+  OPEN
+  DONE
+}
+
+User "1" -right- "0..*" TaskList : owns >
+TaskList "1" -right- "0..*" Task : contains >
+
+User "1" *-- "1" UserId
+User "1" *-- "1" Username
+User "1" *-- "1" PasswordHash
+Password "1" .up.> "1" PasswordHash : hashed into
+
+TaskList "1" *-- "1" ListId
+TaskList "1" *-- "1" ListName
+
+Task "1" *-- "1" TaskId
+Task "1" *-- "1" TaskTitle
+Task "1" *-- "0..1" Deadline
+Task "1" *-- "1" Priority
+Task "1" *-- "1" TaskStatus
+TaskEdit ..> Task : changes
+TaskEdit "1" *-- "1" DeadlineChange
+
+note bottom of Username : trimmed, not blank,\nunique in the system
+note bottom of Password : at least 8 characters,\nnever stored
+note bottom of ListName : trimmed, 1–40 characters,\nunique per owner
+note bottom of TaskTitle : trimmed, 1–80 characters,\nmay repeat
+note bottom of Deadline : a new one is today or later;\na stored one may pass
+@enduml
