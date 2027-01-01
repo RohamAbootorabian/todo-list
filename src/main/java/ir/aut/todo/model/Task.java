@@ -78,7 +78,7 @@ public final class Task {
      */
     public Task edit(TaskEdit edit, LocalDate today) {
         if (!isOpen()) {
-            throw new RuleViolationException("فقط کار انجام‌نشده قابل ویرایش است.");
+            throw new RuleViolationException("Only a task that is not done can be edited.");
         }
         return new Task(id, listId, edit.title().orElse(title), edit.priority().orElse(priority),
                 edit.deadline().applyTo(deadline, today), status);
@@ -93,7 +93,7 @@ public final class Task {
      */
     public Task changeStatus(TaskStatus newStatus) {
         if (newStatus == status) {
-            throw new RuleViolationException("وضعیت کار از قبل «" + status.label() + "» است.");
+            throw new RuleViolationException("The task is already " + status.label() + ".");
         }
         return new Task(id, listId, title, priority, deadline, newStatus);
     }

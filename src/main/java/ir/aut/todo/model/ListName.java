@@ -10,6 +10,6 @@ public record ListName(String value) {
     private static final int MAX_LENGTH = 40;
 
     public ListName {
-        value = TrimmedText.of("نام فهرست", value, MAX_LENGTH);
+        value = TrimmedText.of("The list name", value, MAX_LENGTH);
     }
 }

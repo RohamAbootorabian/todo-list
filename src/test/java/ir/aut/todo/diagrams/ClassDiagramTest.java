@@ -28,8 +28,8 @@ class ClassDiagramTest {
 
     private static final Path DIAGRAMS = Path.of("docs/diagrams");
     private static final Path SOURCES = Path.of("src/main/java");
-    /** Helpers of the value objects, which carry no meaning of their own. */
-    private static final Set<String> NOT_DRAWN = Set.of("PersianDigits", "TrimmedText");
+    /** A helper of the value objects, which carries no meaning of its own. */
+    private static final Set<String> NOT_DRAWN = Set.of("TrimmedText");
     private static final Pattern BLOCK = Pattern.compile(
             "(?m)^ *(?:class|interface|enum|abstract class) (\\w+)[^{\\n]*\\{\\n(.*?)^ *\\}",
             Pattern.DOTALL);

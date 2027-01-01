@@ -25,13 +25,13 @@ public final class TodoCli {
     /** Runs until the user leaves or the input ends. */
     public void run() {
         try {
-            console.show("=== مدیریت کارهای روزانه ===");
+            console.show("=== To-Do List ===");
             String choice = askChoice();
             while (!choice.equals(EXIT)) {
                 carryOut(choice);
                 choice = askChoice();
             }
-            console.show("خدانگهدار.");
+            console.show("Goodbye.");
         } catch (Console.EndOfInput end) {
             console.show("");
         }
@@ -39,14 +39,14 @@ public final class TodoCli {
 
     private String askChoice() {
         console.show("");
-        console.show("کاربر: " + accounts.currentUsername().map(name -> name.value()).orElse("مهمان"));
+        console.show("User: " + accounts.currentUsername().map(name -> name.value()).orElse("guest"));
         for (MenuSection section : sections) {
             console.show(section.items().stream()
                     .map(item -> item.number() + ") " + item.title())
                     .collect(Collectors.joining("   ")));
         }
-        console.show(EXIT + ") پایان برنامه");
-        return InputParser.choice(console.ask("گزینه"));
+        console.show(EXIT + ") Exit");
+        return InputParser.choice(console.ask("Choice"));
     }
 
     private void carryOut(String choice) {
@@ -55,7 +55,7 @@ public final class TodoCli {
                 .filter(item -> String.valueOf(item.number()).equals(choice))
                 .findFirst()
                 .ifPresentOrElse(this::carryOut,
-                        () -> console.show("خطا: گزینه نامعتبر است."));
+                        () -> console.show("Error: there is no such option."));
     }
 
     private void carryOut(MenuItem item) {
@@ -65,7 +65,7 @@ public final class TodoCli {
             }
             item.action().run();
         } catch (TodoException refusal) {
-            console.show("خطا: " + refusal.getMessage());
+            console.show("Error: " + refusal.getMessage());
         }
     }
 }

@@ -41,7 +41,7 @@ final class InputParser {
             case "1" -> Priority.LOW;
             case "2" -> Priority.MEDIUM;
             case "3" -> Priority.HIGH;
-            default -> throw new RuleViolationException("اولویت باید کم، متوسط یا زیاد باشد.");
+            default -> throw new RuleViolationException("The priority must be low, medium or high.");
         };
     }
 
@@ -49,7 +49,7 @@ final class InputParser {
         return switch (choice(typed)) {
             case "1" -> TaskStatus.DONE;
             case "2" -> TaskStatus.OPEN;
-            default -> throw new RuleViolationException("وضعیت باید انجام‌شده یا انجام‌نشده باشد.");
+            default -> throw new RuleViolationException("The status must be done or not done.");
         };
     }
 
@@ -82,7 +82,7 @@ final class InputParser {
         try {
             return LocalDate.parse(choice(typed));
         } catch (DateTimeParseException invalid) {
-            throw new RuleViolationException("تاریخ نامعتبر است؛ نمونهٔ درست: 2027-03-21");
+            throw new RuleViolationException("Not a valid date; write it like 2027-03-21.");
         }
     }
 }

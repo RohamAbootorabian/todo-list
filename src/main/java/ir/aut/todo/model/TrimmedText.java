@@ -23,7 +23,7 @@ final class TrimmedText {
         int length = trimmed.codePointCount(0, trimmed.length());
         if (length < 1 || length > maxLength) {
             throw new RuleViolationException(
-                    label + " باید بین ۱ تا " + PersianDigits.of(maxLength) + " نویسه باشد.");
+                    label + " must have 1 to " + maxLength + " characters.");
         }
         return trimmed;
     }

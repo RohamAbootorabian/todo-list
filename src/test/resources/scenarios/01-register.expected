@@ -1,93 +1,93 @@
-=== مدیریت کارهای روزانه ===
+=== To-Do List ===
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # نام کاربری الزامی است، حتی اگر فقط فاصله باشد
 « 1
-نام کاربری: «    
-رمز عبور (دست‌کم ۸ نویسه): « password-1
-خطا: نام کاربری الزامی است.
+Username: «    
+Password (at least 8 characters): « password-1
+Error: A username is required.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # رمز عبور الزامی است
 « 1
-نام کاربری: « sara
-رمز عبور (دست‌کم ۸ نویسه): « 
-خطا: رمز عبور الزامی است.
+Username: « sara
+Password (at least 8 characters): « 
+Error: A password is required.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # رمز عبور ۷ نویسه‌ای رد می‌شود
 « 1
-نام کاربری: « sara
-رمز عبور (دست‌کم ۸ نویسه): « 1234567
-خطا: رمز عبور باید دست‌کم ۸ نویسه داشته باشد.
+Username: « sara
+Password (at least 8 characters): « 1234567
+Error: The password must have at least 8 characters.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # رمز عبور ۸ نویسه‌ای پذیرفته می‌شود و فاصله‌های دو سر نام حذف می‌شوند
 « 1
-نام کاربری: «   sara  
-رمز عبور (دست‌کم ۸ نویسه): « 12345678
-حساب ساخته شد. اکنون وارد شوید.
+Username: «   sara  
+Password (at least 8 characters): « 12345678
+Account created. You can log in now.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # نام تکراری پس از حذف فاصله‌ها رد می‌شود
 « 1
-نام کاربری: «  sara
-رمز عبور (دست‌کم ۸ نویسه): « another-password
-خطا: این نام کاربری قبلاً ثبت شده است.
+Username: «  sara
+Password (at least 8 characters): « another-password
+Error: This username is already taken.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # رمز حساب اول با ثبت‌نام ردشده عوض نشده است
 « 2
-نام کاربری: « sara
-رمز عبور: « 12345678
-وارد شدید.
+Username: « sara
+Password: « 12345678
+You are logged in.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # کاربر واردشده مهمان نیست و نمی‌تواند ثبت‌نام کند
 « 1
-نام کاربری: « ali
-رمز عبور (دست‌کم ۸ نویسه): « password-1
-خطا: ابتدا از حساب فعلی خارج شوید.
+Username: « ali
+Password (at least 8 characters): « password-1
+Error: Log out of the current account first.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 0
-خدانگهدار.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 0
+Goodbye.
