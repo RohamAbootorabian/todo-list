@@ -10,6 +10,7 @@ import ir.aut.todo.model.Task;
 import ir.aut.todo.model.TaskId;
 import ir.aut.todo.model.TaskStatus;
 import ir.aut.todo.model.TaskTitle;
+import ir.aut.todo.model.UserId;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
@@ -21,8 +22,10 @@ import org.junit.jupiter.api.Test;
  */
 abstract class TaskRepositoryContractTest {
 
-    private static final ListId HOME = new ListId(1);
-    private static final ListId WORK = new ListId(2);
+    private static final UserId SARA = new UserId(1);
+    private static final UserId ALI = new UserId(2);
+    private static final ListId HOME = new ListId(SARA, 1);
+    private static final ListId WORK = new ListId(SARA, 2);
 
     private final TaskRepository tasks = createRepository();
     private final TaskCounts counts = countsOver(tasks);
@@ -32,7 +35,7 @@ abstract class TaskRepositoryContractTest {
     abstract TaskCounts countsOver(TaskRepository repository);
 
     private Task save(ListId list, String title) {
-        Task task = Task.create(tasks.nextId(), list, new TaskTitle(title), Priority.LOW,
+        Task task = Task.create(tasks.nextId(list.owner()), list, new TaskTitle(title), Priority.LOW,
                 Optional.empty());
         tasks.save(task);
         return task;
@@ -43,13 +46,23 @@ abstract class TaskRepositoryContractTest {
     void idsGrow() {
         TaskId first = save(HOME, "bread").id();
         tasks.delete(first);
-        assertTrue(tasks.nextId().value() > first.value());
+        assertTrue(tasks.nextId(SARA).number() > first.number());
+    }
+
+    @Test
+    @DisplayName("Contract: the numbers of every owner start at 1 and go on across their lists")
+    void everyOwnerStartsAtOne() {
+        assertEquals(new TaskId(SARA, 1), save(HOME, "bread").id());
+        assertEquals(new TaskId(SARA, 2), save(WORK, "report").id());
+        Task ofAli = save(new ListId(ALI, 1), "bread");
+        assertEquals(new TaskId(ALI, 1), ofAli.id());
+        assertEquals(List.of(ofAli), tasks.findByList(new ListId(ALI, 1)));
     }
 
     @Test
     @DisplayName("Contract: a missing task gives an empty result")
     void missingTaskGivesEmpty() {
-        assertEquals(Optional.empty(), tasks.findById(new TaskId(99)));
+        assertEquals(Optional.empty(), tasks.findById(new TaskId(SARA, 99)));
     }
 
     @Test

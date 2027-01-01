@@ -11,7 +11,7 @@ final class TaskText {
     }
 
     static String of(Task task) {
-        return "[" + task.id().value() + "] " + task.title().value()
+        return "[" + task.id().number() + "] " + task.title().value()
                 + " | Priority: " + task.priority().label()
                 + " | Deadline: " + task.deadline().map(d -> d.date().toString()).orElse("no deadline")
                 + " | Status: " + task.status().label();

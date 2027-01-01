@@ -26,7 +26,7 @@ abstract class TaskListRepositoryContractTest {
     abstract TaskListRepository createRepository();
 
     private TaskList save(UserId owner, String name) {
-        TaskList list = new TaskList(lists.nextId(), owner, new ListName(name));
+        TaskList list = new TaskList(lists.nextId(owner), new ListName(name));
         lists.save(list);
         return list;
     }
@@ -36,7 +36,15 @@ abstract class TaskListRepositoryContractTest {
     void idsGrow() {
         ListId first = save(SARA, "home").id();
         lists.delete(first);
-        assertTrue(lists.nextId().value() > first.value());
+        assertTrue(lists.nextId(SARA).number() > first.number());
+    }
+
+    @Test
+    @DisplayName("Contract: the numbers of every owner start at 1")
+    void everyOwnerStartsAtOne() {
+        assertEquals(new ListId(SARA, 1), save(SARA, "home").id());
+        assertEquals(new ListId(SARA, 2), save(SARA, "work").id());
+        assertEquals(new ListId(ALI, 1), save(ALI, "home").id());
     }
 
     @Test
@@ -45,7 +53,7 @@ abstract class TaskListRepositoryContractTest {
         TaskList home = save(SARA, "home");
         assertEquals(Optional.of(home), lists.findOwned(home.id(), SARA));
         assertEquals(Optional.empty(), lists.findOwned(home.id(), ALI));
-        assertEquals(Optional.empty(), lists.findOwned(new ListId(99), SARA));
+        assertEquals(Optional.empty(), lists.findOwned(new ListId(SARA, 99), SARA));
     }
 
     @Test

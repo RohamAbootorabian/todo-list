@@ -29,7 +29,7 @@ when the program ends. The program has three screens:
 | Your lists (after login) | View, create, delete or open a list |
 | Tasks of a list (after opening it) | View, add, edit, change status, delete, back to lists |
 
-Both screens after login also have *All unfinished tasks*, *Overdue tasks* and *Log out*.
+Lists and tasks are numbered from 1 for every user. Both screens after login also have *All unfinished tasks*, *Overdue tasks* and *Log out*.
 
 To start with sample data, including overdue tasks, add `--demo` and log in as `demo` with
 the password `demo1234`:

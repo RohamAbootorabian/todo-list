@@ -16,12 +16,14 @@ import java.util.Optional;
 public interface TaskListRepository {
 
     /**
-     * Gives out an identity for a new list.
+     * Gives out an identity for a new list. The numbers of each owner start at 1.
      *
-     * @return an identity greater than any returned before, also after lists are deleted
+     * @param owner whose list it will be
+     * @return an identity with a number greater than any returned before for this owner,
+     *         also after lists are deleted
      * @throws DataAccessException if the storage cannot be reached
      */
-    ListId nextId();
+    ListId nextId(UserId owner);
 
     /**
      * Stores a list, replacing the one with the same id if there is one. Keeping names

@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import ir.aut.todo.model.ListId;
 import ir.aut.todo.model.Password;
 import ir.aut.todo.model.PasswordHash;
-import ir.aut.todo.model.TaskId;
 import ir.aut.todo.model.TaskList;
 import ir.aut.todo.model.TodoException;
 import ir.aut.todo.model.User;
@@ -73,7 +72,7 @@ class StorageFailureTest {
         TaskListService lists = new TaskListService(stored, broken(TaskCounts.class), session);
         TaskList home = lists.createList("home");
 
-        assertThrows(DataAccessException.class, () -> lists.deleteList(home.id()));
+        assertThrows(DataAccessException.class, () -> lists.deleteList(home.id().number()));
         assertEquals(List.of(home), stored.findByOwner(new UserId(1)));
     }
 
@@ -83,9 +82,9 @@ class StorageFailureTest {
         TaskService tasks = new TaskService(broken(TaskRepository.class),
                 broken(TaskListRepository.class), session, Clock.systemUTC());
         TodoException failure = assertThrows(DataAccessException.class,
-                () -> tasks.getTask(new TaskId(1)));
+                () -> tasks.getTask(1));
         assertNotEquals(new NotFoundException().getMessage(), failure.getMessage());
-        assertThrows(DataAccessException.class, () -> tasks.viewTasks(new ListId(1)));
+        assertThrows(DataAccessException.class, () -> tasks.viewTasks(new ListId(new UserId(1), 1)));
     }
 
     /** Never reached, because the search for the account fails first. */

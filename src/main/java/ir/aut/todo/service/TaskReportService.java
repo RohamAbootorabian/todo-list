@@ -19,7 +19,7 @@ public final class TaskReportService {
     private static final Comparator<ListedTask> BY_DEADLINE = Comparator
             .comparing((ListedTask item) -> item.task().deadline()
                     .map(deadline -> deadline.date()).orElse(LocalDate.MAX))
-            .thenComparing(item -> item.task().id().value());
+            .thenComparing(item -> item.task().id().number());
 
     private final TaskListRepository lists;
     private final TaskRepository tasks;

@@ -1,10 +1,8 @@
 package ir.aut.todo.cli;
 
 import ir.aut.todo.model.DeadlineChange;
-import ir.aut.todo.model.ListId;
 import ir.aut.todo.model.Priority;
 import ir.aut.todo.model.RuleViolationException;
-import ir.aut.todo.model.TaskId;
 import ir.aut.todo.model.TaskStatus;
 import ir.aut.todo.service.NotFoundException;
 import java.time.LocalDate;
@@ -28,12 +26,13 @@ final class InputParser {
         return latin.toString();
     }
 
-    static ListId listId(String typed) {
-        return new ListId(id(typed));
-    }
-
-    static TaskId taskId(String typed) {
-        return new TaskId(id(typed));
+    /** Text that is not a number is the id of nothing, so it is simply not found. */
+    static long id(String typed) {
+        try {
+            return Long.parseLong(choice(typed));
+        } catch (NumberFormatException notANumber) {
+            throw new NotFoundException();
+        }
     }
 
     static Priority priority(String typed) {
@@ -67,15 +66,6 @@ final class InputParser {
             return DeadlineChange.remove();
         }
         return DeadlineChange.replaceWith(date(typed));
-    }
-
-    /** Text that is not a number is the id of nothing, so it is simply not found. */
-    private static long id(String typed) {
-        try {
-            return Long.parseLong(choice(typed));
-        } catch (NumberFormatException notANumber) {
-            throw new NotFoundException();
-        }
     }
 
     private static LocalDate date(String typed) {

@@ -6,12 +6,10 @@ package ir.aut.todo.model;
 public final class TaskList {
 
     private final ListId id;
-    private final UserId ownerId;
     private final ListName name;
 
-    public TaskList(ListId id, UserId ownerId, ListName name) {
+    public TaskList(ListId id, ListName name) {
         this.id = id;
-        this.ownerId = ownerId;
         this.name = name;
     }
 
@@ -20,7 +18,7 @@ public final class TaskList {
     }
 
     public UserId ownerId() {
-        return ownerId;
+        return id.owner();
     }
 
     public ListName name() {
@@ -28,6 +26,6 @@ public final class TaskList {
     }
 
     public boolean isOwnedBy(UserId user) {
-        return ownerId.equals(user);
+        return ownerId().equals(user);
     }
 }

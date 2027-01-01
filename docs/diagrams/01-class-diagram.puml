@@ -29,8 +29,8 @@ package service #EEF3FB {
     - session: Session
     - taskCounts: TaskCounts
     + createList(String): TaskList
-    + deleteList(ListId): void
-    + getList(ListId): TaskList
+    + deleteList(long): void
+    + getList(long): TaskList
     + viewLists(): List<ListOverview>
   }
   class TaskService {
@@ -42,7 +42,7 @@ package service #EEF3FB {
     + changeStatus(TaskId, TaskStatus): Task
     + deleteTask(TaskId): void
     + editTask(TaskId, TaskEdit): Task
-    + getTask(TaskId): Task
+    + getTask(long): Task
     + viewTasks(ListId): List<Task>
   }
   class TaskReportService {
@@ -85,14 +85,14 @@ package repository #FDF6E8 {
     + delete(ListId): void
     + findByOwner(UserId): List<TaskList>
     + findOwned(ListId, UserId): Optional<TaskList>
-    + nextId(): ListId
+    + nextId(UserId): ListId
     + save(TaskList): void
   }
   interface TaskRepository <<interface>> {
     + delete(TaskId): void
     + findById(TaskId): Optional<Task>
     + findByList(ListId): List<Task>
-    + nextId(): TaskId
+    + nextId(UserId): TaskId
     + save(Task): void
   }
   interface TaskCounts <<interface>> {
