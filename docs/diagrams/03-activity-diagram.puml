@@ -1,0 +1,74 @@
+@startuml 03-activity-diagram
+title To-Do List — Activity Diagram: editing a task (story 9)
+' Follows TodoCli.carryOut, TaskMenu.editTask, TaskService.editTask and Task.edit in the
+' order they run. The lane is named again after every endif, because PlantUML stays in
+' the lane where the last branch ended.
+
+skinparam shadowing false
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #4A6FA5
+skinparam ActivityDiamondBackgroundColor #FDF6E8
+skinparam ActivityDiamondBorderColor #C99A2E
+skinparam ArrowColor #2C4A73
+
+|#FAFAFA|User|
+start
+:Choose 9, edit a task;
+|#F3EEFA|cli|
+if (Is anyone logged in?) then (no)
+  :Show "log in first";
+  stop
+else (yes)
+endif
+|cli|
+:Ask for the task id;
+|User|
+:Type the id;
+|#EEF3FB|service|
+:Find the task and check
+that its list belongs to the user;
+if (Found and owned?) then (no)
+  |cli|
+  :Show "مورد یافت نشد";
+  stop
+else (yes)
+endif
+|cli|
+:Show the task and ask for the
+new title, priority and deadline;
+|User|
+:Type the new values,
+or leave them blank to keep the old ones;
+|cli|
+:Build a TaskEdit from the answers;
+if (Are the title, the priority
+and the date format valid?) then (no)
+  :Show the reason;
+  stop
+else (yes)
+endif
+|service|
+:Find the task again and check its owner;
+|#EFF7EF|model|
+if (Is the task open?) then (no)
+  |cli|
+  :Show "only an open task can be edited";
+  stop
+else (yes)
+endif
+|model|
+if (Is there a new deadline
+before today?) then (yes)
+  |cli|
+  :Show "today or later";
+  stop
+else (no)
+endif
+|model|
+:Make a new Task with all the changes;
+|#FDF6E8|repository|
+:Store it in place of the old one;
+|cli|
+:Show the edited task;
+stop
+@enduml

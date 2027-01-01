@@ -1,0 +1,122 @@
+@startuml 01-class-diagram
+title To-Do List — Class Diagram: services and repository interfaces
+' Members and arrows are compared with the code by ClassDiagramTest.
+' The entities and value objects are drawn in full in 00-domain-model.
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam packageStyle rectangle
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #4A6FA5
+skinparam ArrowColor #2C4A73
+hide empty members
+hide circle
+
+package service #EEF3FB {
+  class AccountService {
+    - hasher: PasswordHasher
+    - session: Session
+    - users: UserRepository
+    + currentUsername(): Optional<Username>
+    + logIn(String, String): void
+    + logOut(): void
+    + register(String, String): void
+    + requireLogin(): void
+  }
+  class TaskListService {
+    - lists: TaskListRepository
+    - session: Session
+    - taskCounts: TaskCounts
+    + createList(String): TaskList
+    + deleteList(ListId): void
+    + getList(ListId): TaskList
+    + viewLists(): List<ListOverview>
+  }
+  class TaskService {
+    - clock: Clock
+    - lists: TaskListRepository
+    - session: Session
+    - tasks: TaskRepository
+    + addTask(ListId, String, Priority, Optional<LocalDate>): Task
+    + changeStatus(TaskId, TaskStatus): Task
+    + deleteTask(TaskId): void
+    + editTask(TaskId, TaskEdit): Task
+    + getTask(TaskId): Task
+    + viewTasks(ListId): List<Task>
+  }
+  class OverdueService {
+    - clock: Clock
+    - lists: TaskListRepository
+    - session: Session
+    - tasks: TaskRepository
+    + viewOverdueTasks(): List<OverdueTask>
+  }
+  class Session {
+    - user: Optional<User>
+    ~ close(): void
+    ~ open(User): void
+    ~ requireGuest(): void
+    ~ requireUser(): UserId
+    ~ username(): Optional<Username>
+  }
+  interface PasswordHasher <<interface>> {
+    + hash(Password): PasswordHash
+    + matches(String, PasswordHash): boolean
+  }
+  class ListOverview <<record>> {
+    - list: TaskList
+    - openTasks: long
+  }
+  class OverdueTask <<record>> {
+    - listName: ListName
+    - task: Task
+  }
+}
+
+package repository #FDF6E8 {
+  interface UserRepository <<interface>> {
+    + findByUsername(Username): Optional<User>
+    + nextId(): UserId
+    + save(User): void
+  }
+  interface TaskListRepository <<interface>> {
+    + delete(ListId): void
+    + findByOwner(UserId): List<TaskList>
+    + findOwned(ListId, UserId): Optional<TaskList>
+    + nextId(): ListId
+    + save(TaskList): void
+  }
+  interface TaskRepository <<interface>> {
+    + delete(TaskId): void
+    + findById(TaskId): Optional<Task>
+    + findByList(ListId): List<Task>
+    + nextId(): TaskId
+    + save(Task): void
+  }
+  interface TaskCounts <<interface>> {
+    + countAll(ListId): long
+    + countOpen(ListId): long
+  }
+}
+
+AccountService --> UserRepository
+AccountService --> PasswordHasher
+AccountService --> Session
+TaskListService --> TaskListRepository
+TaskListService --> TaskCounts
+TaskListService --> Session
+TaskService --> TaskRepository
+TaskService --> TaskListRepository
+TaskService --> Session
+OverdueService --> TaskListRepository
+OverdueService --> TaskRepository
+OverdueService --> Session
+TaskListService ..> ListOverview : returns
+OverdueService ..> OverdueTask : returns
+
+TaskListService -[hidden]right- AccountService
+AccountService -[hidden]down- TaskService
+TaskListService -[hidden]down- OverdueService
+@enduml

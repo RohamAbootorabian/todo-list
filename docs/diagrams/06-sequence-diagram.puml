@@ -1,0 +1,59 @@
+@startuml 06-sequence-diagram
+title To-Do List — Sequence Diagram: deleting a list (story 6)
+' SequenceDiagramTest checks that every called method exists on the class it is sent to.
+
+skinparam shadowing false
+skinparam ParticipantBackgroundColor #EEF3FB
+skinparam ParticipantBorderColor #4A6FA5
+skinparam SequenceLifeLineBorderColor #4A6FA5
+skinparam ArrowColor #2C4A73
+skinparam SequenceGroupBackgroundColor #FDF6E8
+
+actor User
+participant TodoCli
+participant ListMenu
+participant AccountService
+participant TaskListService
+participant Session
+participant TaskListRepository <<interface>>
+participant TaskCounts <<interface>>
+
+User -> TodoCli : 6
+activate TodoCli
+TodoCli -> AccountService : requireLogin()
+activate AccountService
+AccountService -> Session : requireUser()
+AccountService <-- Session : userId
+TodoCli <-- AccountService
+deactivate AccountService
+
+TodoCli -> ListMenu : deleteList()
+activate ListMenu
+User <-- ListMenu : «شناسهٔ فهرست»
+User -> ListMenu : id
+ListMenu -> TaskListService : deleteList(id)
+activate TaskListService
+TaskListService -> Session : requireUser()
+TaskListService <-- Session : userId
+TaskListService -> TaskListRepository : findOwned(id, userId)
+TaskListService <-- TaskListRepository : Optional<TaskList>
+
+alt empty: the list is missing or someone else's
+  TodoCli <-- TaskListService : NotFoundException
+  User <-- TodoCli : «مورد یافت نشد»
+else found
+  TaskListService -> TaskCounts : countAll(id)
+  TaskListService <-- TaskCounts : count
+  alt count > 0
+    TodoCli <-- TaskListService : RuleViolationException
+    User <-- TodoCli : «فهرست خالی نیست…»
+  else count = 0
+    TaskListService -> TaskListRepository : delete(id)
+    ListMenu <-- TaskListService
+    User <-- ListMenu : «فهرست حذف شد.»
+  end
+end
+deactivate TaskListService
+deactivate ListMenu
+deactivate TodoCli
+@enduml

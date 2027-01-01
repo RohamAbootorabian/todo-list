@@ -1,0 +1,31 @@
+@startuml 05-deployment-diagram
+title To-Do List — Deployment Diagram
+
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 50
+skinparam NodeBackgroundColor #FAFAFA
+skinparam NodeBorderColor #4A6FA5
+skinparam ArtifactBackgroundColor #EEF3FB
+skinparam ArtifactBorderColor #4A6FA5
+skinparam ArrowColor #2C4A73
+
+actor User as user
+node "<<device>>\nUser's computer" as computer {
+  node "<<execution environment>>\nTerminal (UTF-8)" as terminal
+  node "<<execution environment>>\nJava Virtual Machine 17 or later" as jvm {
+    artifact "todo-list.jar" as jar
+    database "Heap memory\nusers, lists and tasks" as heap
+  }
+}
+
+user -- terminal : keyboard, screen
+terminal -- jvm : standard input\nand output
+jar -- heap : InMemory*Repository
+
+note bottom of heap
+  Lives as long as the process.
+  There is no server, network,
+  file or database.
+end note
+@enduml
