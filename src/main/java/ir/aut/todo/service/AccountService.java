@@ -27,7 +27,7 @@ public final class AccountService {
         Username name = new Username(username);
         Password chosen = new Password(password);
         if (users.findByUsername(name).isPresent()) {
-            throw new RuleViolationException("این نام کاربری قبلاً ثبت شده است.");
+            throw new RuleViolationException("This username is already taken.");
         }
         users.save(new User(users.nextId(), name, hasher.hash(chosen)));
     }
@@ -38,7 +38,7 @@ public final class AccountService {
         User user = users.findByUsername(new Username(username))
                 .filter(found -> hasher.matches(password, found.passwordHash()))
                 .orElseThrow(() -> new RuleViolationException(
-                        "نام کاربری یا رمز عبور نادرست است."));
+                        "Wrong username or password."));
         session.open(user);
     }
 

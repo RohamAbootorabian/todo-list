@@ -21,30 +21,30 @@ public final class ListMenu implements MenuSection {
     @Override
     public List<MenuItem> items() {
         return List.of(
-                new MenuItem(4, "ایجاد فهرست", true, this::createList),
-                new MenuItem(5, "مشاهدهٔ فهرست‌ها", true, this::viewLists),
-                new MenuItem(6, "حذف فهرست", true, this::deleteList));
+                new MenuItem(4, "Create list", true, this::createList),
+                new MenuItem(5, "View lists", true, this::viewLists),
+                new MenuItem(6, "Delete list", true, this::deleteList));
     }
 
     private void createList() {
-        TaskList list = lists.createList(console.ask("نام فهرست"));
-        console.show("فهرست با شناسهٔ " + list.id().value() + " ساخته شد.");
+        TaskList list = lists.createList(console.ask("List name"));
+        console.show("List " + list.id().value() + " created.");
     }
 
     private void viewLists() {
         List<ListOverview> overviews = lists.viewLists();
         if (overviews.isEmpty()) {
-            console.show("هنوز فهرستی ندارید.");
+            console.show("You have no lists yet.");
         }
         for (ListOverview overview : overviews) {
             console.show("[" + overview.list().id().value() + "] "
                     + overview.list().name().value()
-                    + " | کارهای باقی‌مانده: " + overview.openTasks());
+                    + " | Remaining tasks: " + overview.openTasks());
         }
     }
 
     private void deleteList() {
-        lists.deleteList(InputParser.listId(console.ask("شناسهٔ فهرست")));
-        console.show("فهرست حذف شد.");
+        lists.deleteList(InputParser.listId(console.ask("List id")));
+        console.show("List deleted.");
     }
 }

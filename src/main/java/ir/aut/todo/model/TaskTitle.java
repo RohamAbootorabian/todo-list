@@ -10,6 +10,6 @@ public record TaskTitle(String value) {
     private static final int MAX_LENGTH = 80;
 
     public TaskTitle {
-        value = TrimmedText.of("عنوان کار", value, MAX_LENGTH);
+        value = TrimmedText.of("The task title", value, MAX_LENGTH);
     }
 }

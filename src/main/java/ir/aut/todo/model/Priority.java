@@ -4,9 +4,9 @@ package ir.aut.todo.model;
  * How important a task is.
  */
 public enum Priority {
-    LOW("کم"),
-    MEDIUM("متوسط"),
-    HIGH("زیاد");
+    LOW("low"),
+    MEDIUM("medium"),
+    HIGH("high");
 
     private final String label;
 

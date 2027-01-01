@@ -1,85 +1,85 @@
-=== مدیریت کارهای روزانه ===
+=== To-Do List ===
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 1
-نام کاربری: « sara
-رمز عبور (دست‌کم ۸ نویسه): « password-1
-حساب ساخته شد. اکنون وارد شوید.
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 1
+Username: « sara
+Password (at least 8 characters): « password-1
+Account created. You can log in now.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # رمز نادرست: کاربر مهمان می‌ماند
 « 2
-نام کاربری: « sara
-رمز عبور: « wrong-password
-خطا: نام کاربری یا رمز عبور نادرست است.
+Username: « sara
+Password: « wrong-password
+Error: Wrong username or password.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # نام ناموجود همان پیام را می‌گیرد
 « 2
-نام کاربری: « nobody
-رمز عبور: « password-1
-خطا: نام کاربری یا رمز عبور نادرست است.
+Username: « nobody
+Password: « password-1
+Error: Wrong username or password.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # پس از خطا هنوز دسترسی به فهرست‌ها نیست
 « 5
-خطا: ابتدا وارد حساب خود شوید.
+Error: Log in first.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # ورود درست
 « 2
-نام کاربری: «  sara 
-رمز عبور: « password-1
-وارد شدید.
+Username: «  sara 
+Password: « password-1
+You are logged in.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 5
-هنوز فهرستی ندارید.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 5
+You have no lists yet.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # ورود دوباره بدون خروج رد می‌شود
 « 2
-نام کاربری: « sara
-رمز عبور: « password-1
-خطا: ابتدا از حساب فعلی خارج شوید.
+Username: « sara
+Password: « password-1
+Error: Log out of the current account first.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 0
-خدانگهدار.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 0
+Goodbye.

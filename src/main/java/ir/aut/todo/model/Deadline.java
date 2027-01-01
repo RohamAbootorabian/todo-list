@@ -22,7 +22,7 @@ public record Deadline(LocalDate date) {
      */
     public static Deadline notBefore(LocalDate date, LocalDate today) {
         if (date.isBefore(today)) {
-            throw new RuleViolationException("مهلت باید امروز یا بعد از آن باشد.");
+            throw new RuleViolationException("The deadline must be today or later.");
         }
         return new Deadline(date);
     }

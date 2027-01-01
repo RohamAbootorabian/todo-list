@@ -11,6 +11,6 @@ import ir.aut.todo.model.TodoException;
 public class DataAccessException extends TodoException {
 
     public DataAccessException(Throwable cause) {
-        super("دسترسی به داده‌ها ممکن نشد؛ دوباره تلاش کنید.", cause);
+        super("The data could not be reached; try again.", cause);
     }
 }

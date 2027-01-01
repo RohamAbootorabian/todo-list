@@ -42,14 +42,14 @@ final class DemoData {
                 hasher.hash(new Password("demo1234")));
         users.save(demo);
 
-        ListId home = list(demo.id(), "خانه");
-        ListId university = list(demo.id(), "دانشگاه");
-        list(demo.id(), "سفر");
+        ListId home = list(demo.id(), "Home");
+        ListId university = list(demo.id(), "University");
+        list(demo.id(), "Trip");
 
-        task(home, "پرداخت قبض برق", Priority.HIGH, today.minusDays(1));
-        task(university, "تحویل تمرین طراحی نرم‌افزار", Priority.HIGH, today.minusDays(3));
-        task(home, "خرید نان", Priority.LOW, today);
-        tasks.save(task(university, "ثبت‌نام آزمون", Priority.MEDIUM, today.minusDays(5))
+        task(home, "Pay the electricity bill", Priority.HIGH, today.minusDays(1));
+        task(university, "Submit the software design homework", Priority.HIGH, today.minusDays(3));
+        task(home, "Buy bread", Priority.LOW, today);
+        tasks.save(task(university, "Register for the exam", Priority.MEDIUM, today.minusDays(5))
                 .changeStatus(TaskStatus.DONE));
     }
 

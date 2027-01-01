@@ -1,7 +1,7 @@
 @startuml 00-domain-model
 title To-Do List — Domain Model
 ' Members are compared with the code by ClassDiagramTest.
-' PersianDigits, TrimmedText and the exceptions only support these types.
+' TrimmedText and the exceptions only support these types.
 
 skinparam shadowing false
 skinparam classAttributeIconSize 0
