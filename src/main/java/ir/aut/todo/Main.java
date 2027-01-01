@@ -1,16 +1,31 @@
 package ir.aut.todo;
 
+import ir.aut.todo.cli.AccountMenu;
+import ir.aut.todo.cli.Console;
+import ir.aut.todo.cli.ListMenu;
+import ir.aut.todo.cli.TaskMenu;
 import ir.aut.todo.cli.TodoCli;
-import ir.aut.todo.service.TodoService;
+import ir.aut.todo.repository.TaskListRepository;
+import ir.aut.todo.repository.memory.InMemoryTaskListRepository;
+import ir.aut.todo.repository.memory.InMemoryTaskRepository;
+import ir.aut.todo.repository.memory.InMemoryUserRepository;
+import ir.aut.todo.security.Pbkdf2PasswordHasher;
+import ir.aut.todo.service.AccountService;
+import ir.aut.todo.service.OverdueService;
+import ir.aut.todo.service.Session;
+import ir.aut.todo.service.TaskListService;
+import ir.aut.todo.service.TaskService;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.util.List;
 
 /**
- * Builds the program and starts it.
+ * Builds the program and starts it. This is the only place that knows which implementation
+ * stands behind each interface.
  */
 public final class Main {
 
@@ -26,6 +41,20 @@ public final class Main {
 
     /** Connects the parts. The clock is a parameter so that a test can choose the date. */
     static TodoCli createCli(InputStream input, PrintStream output, Clock clock) {
-        return new TodoCli(new TodoService(clock), input, output);
+        InMemoryTaskRepository tasks = new InMemoryTaskRepository();
+        TaskListRepository lists = new InMemoryTaskListRepository();
+        Session session = new Session();
+
+        AccountService accountService = new AccountService(
+                new InMemoryUserRepository(), new Pbkdf2PasswordHasher(), session);
+        TaskListService listService = new TaskListService(lists, tasks, session);
+        TaskService taskService = new TaskService(tasks, lists, session, clock);
+        OverdueService overdueService = new OverdueService(lists, tasks, session, clock);
+
+        Console console = new Console(input, output);
+        return new TodoCli(accountService, List.of(
+                new AccountMenu(accountService, console),
+                new ListMenu(listService, console),
+                new TaskMenu(listService, taskService, overdueService, console)), console);
     }
 }
