@@ -5,56 +5,49 @@ import ir.aut.todo.model.Task;
 import ir.aut.todo.model.TaskEdit;
 import ir.aut.todo.model.TaskId;
 import ir.aut.todo.model.TaskTitle;
-import ir.aut.todo.service.OverdueService;
-import ir.aut.todo.service.OverdueTask;
-import ir.aut.todo.service.TaskListService;
 import ir.aut.todo.service.TaskService;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Working with tasks on the screen (stories 7 to 12).
+ * Working with tasks of the opened list on the screen (stories 7 to 11).
  */
 public final class TaskMenu implements MenuSection {
 
     private static final String YES = "1";
 
-    private final TaskListService lists;
     private final TaskService tasks;
-    private final OverdueService overdue;
+    private final OpenedList openedList;
     private final Console console;
 
-    public TaskMenu(TaskListService lists, TaskService tasks, OverdueService overdue,
-                    Console console) {
-        this.lists = lists;
+    public TaskMenu(TaskService tasks, OpenedList openedList, Console console) {
         this.tasks = tasks;
-        this.overdue = overdue;
+        this.openedList = openedList;
         this.console = console;
     }
 
     @Override
     public List<MenuItem> items() {
         return List.of(
-                new MenuItem(7, "Add task", true, this::addTask),
-                new MenuItem(8, "View tasks", true, this::viewTasks),
-                new MenuItem(9, "Edit task", true, this::editTask),
-                new MenuItem(10, "Change status", true, this::changeStatus),
-                new MenuItem(11, "Delete task", true, this::deleteTask),
-                new MenuItem(12, "Overdue tasks", true, this::viewOverdueTasks));
+                new MenuItem("View tasks", this::viewTasks),
+                new MenuItem("Add task", this::addTask),
+                new MenuItem("Edit task", this::editTask),
+                new MenuItem("Change status", this::changeStatus),
+                new MenuItem("Delete task", this::deleteTask),
+                new MenuItem("Back to lists", openedList::close));
     }
 
     private void addTask() {
-        ListId listId = lists.getList(askListId()).id();
         String title = console.ask("Title");
         String priority = console.ask("Priority (1 low, 2 medium, 3 high)");
         String deadline = console.ask("Deadline as YYYY-MM-DD (blank: no deadline)");
-        Task task = tasks.addTask(listId, title, InputParser.priority(priority),
+        Task task = tasks.addTask(openedListId(), title, InputParser.priority(priority),
                 InputParser.deadline(deadline));
         console.show("Task " + task.id().value() + " added.");
     }
 
     private void viewTasks() {
-        List<Task> found = tasks.viewTasks(askListId());
+        List<Task> found = tasks.viewTasks(openedListId());
         if (found.isEmpty()) {
             console.show("This list is empty.");
         }
@@ -97,18 +90,9 @@ public final class TaskMenu implements MenuSection {
         }
     }
 
-    private void viewOverdueTasks() {
-        List<OverdueTask> found = overdue.viewOverdueTasks();
-        if (found.isEmpty()) {
-            console.show("You have no overdue tasks.");
-        }
-        for (OverdueTask item : found) {
-            console.show(TaskText.of(item.task()) + " | List: " + item.listName().value());
-        }
-    }
-
-    private ListId askListId() {
-        return InputParser.listId(console.ask("List id"));
+    /** This menu is only on the screen while a list is open. */
+    private ListId openedListId() {
+        return openedList.current().orElseThrow().id();
     }
 
     private TaskId askTaskId() {

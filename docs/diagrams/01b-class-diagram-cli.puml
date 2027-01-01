@@ -15,21 +15,37 @@ hide circle
 
 package cli #F3EEFA {
   class TodoCli {
-    - accounts: AccountService
     - console: Console
-    - sections: List<MenuSection>
+    - navigation: Navigation
     + run(): void
+  }
+  class Navigation {
+    - accounts: AccountService
+    - lists: List<MenuSection>
+    - openedList: OpenedList
+    - tasks: List<MenuSection>
+    - welcome: List<MenuSection>
+    ~ currentScreen(): Screen
+  }
+  class Screen <<record>> {
+    - sections: List<MenuSection>
+    - title: String
+    ~ items(): List<MenuItem>
+  }
+  class OpenedList {
+    - list: Optional<TaskList>
+    ~ close(): void
+    ~ current(): Optional<TaskList>
+    ~ open(TaskList): void
   }
   interface MenuSection <<interface>> {
     + items(): List<MenuItem>
   }
   class MenuItem <<record>> {
     - action: Runnable
-    - needsLogin: boolean
-    - number: int
     - title: String
   }
-  class AccountMenu {
+  class WelcomeMenu {
     - accounts: AccountService
     - console: Console
     + items(): List<MenuItem>
@@ -37,13 +53,20 @@ package cli #F3EEFA {
   class ListMenu {
     - console: Console
     - lists: TaskListService
+    - openedList: OpenedList
     + items(): List<MenuItem>
   }
   class TaskMenu {
     - console: Console
-    - lists: TaskListService
-    - overdue: OverdueService
+    - openedList: OpenedList
     - tasks: TaskService
+    + items(): List<MenuItem>
+  }
+  class UserMenu {
+    - accounts: AccountService
+    - console: Console
+    - openedList: OpenedList
+    - reports: TaskReportService
     + items(): List<MenuItem>
   }
   class Console {
@@ -70,26 +93,37 @@ package service #EEF3FB {
   class AccountService
   class TaskListService
   class TaskService
-  class OverdueService
+  class TaskReportService
 }
 
-TodoCli "1" --> "1..*" MenuSection
-TodoCli --> AccountService
+TodoCli --> Navigation
 TodoCli --> Console
+TodoCli ..> Screen : shows
+Navigation ..> Screen : picks
+Navigation "1" --> "3..*" MenuSection
+Navigation --> OpenedList
+Navigation --> AccountService
+Screen --> MenuSection
 MenuSection ..> MenuItem : lists
-AccountMenu ..|> MenuSection
+WelcomeMenu ..|> MenuSection
 ListMenu ..|> MenuSection
 TaskMenu ..|> MenuSection
-AccountMenu --> Console
+UserMenu ..|> MenuSection
+WelcomeMenu --> Console
 ListMenu --> Console
 TaskMenu --> Console
-AccountMenu --> AccountService
+UserMenu --> Console
+ListMenu --> OpenedList
+TaskMenu --> OpenedList
+UserMenu --> OpenedList
+WelcomeMenu --> AccountService
 ListMenu --> TaskListService
-TaskMenu --> TaskListService
 TaskMenu --> TaskService
-TaskMenu --> OverdueService
+UserMenu --> AccountService
+UserMenu --> TaskReportService
 TodoCli ..> InputParser
 ListMenu ..> InputParser
 TaskMenu ..> InputParser
 TaskMenu ..> TaskText
+UserMenu ..> TaskText
 @enduml

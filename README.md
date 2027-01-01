@@ -20,8 +20,16 @@ mvn package
 java -jar target/todo-list.jar
 ```
 
-Type the number of a menu entry. The numbers 1 to 12 are the numbers of the user stories,
-and 0 ends the program. Data is kept in memory, so it is gone when the program ends.
+Type the number of a menu entry; 0 ends the program. Data is kept in memory, so it is gone
+when the program ends. The program has three screens:
+
+| Screen | Options |
+|---|---|
+| Welcome | Register, log in |
+| Your lists (after login) | View, create, delete or open a list |
+| Tasks of a list (after opening it) | View, add, edit, change status, delete, back to lists |
+
+Both screens after login also have *All unfinished tasks*, *Overdue tasks* and *Log out*.
 
 To start with sample data, including overdue tasks, add `--demo` and log in as `demo` with
 the password `demo1234`:
@@ -34,12 +42,14 @@ java -jar target/todo-list.jar --demo
 
 ```sh
 mvn test                          # all tests
-sh tools/compare_behaviour.sh     # the version before the redesign against this one
+sh tools/compare_behaviour.sh     # before the redesign against after it
 ```
 
-The second command plays 13 scripted sessions on the initial version and on the current
-code, and compares the screens. The initial version is the tag `v1-initial`; the script uses
-`v1-initial-en`, the same code with its texts in English. It needs the full Git history, which a normal clone has.
+The second command plays 13 scripted sessions on the version before the redesign and on the
+one after it (`v2-layered`), and compares the screens. The initial version is the tag
+`v1-initial`; the script uses `v1-initial-en`, the same code with its texts in English. The
+three screens came after the redesign and are checked by `mvn test`. The script needs the
+full Git history, which a normal clone has.
 
 ## Structure
 
@@ -47,7 +57,7 @@ code, and compares the screens. The initial version is the tag `v1-initial`; the
 src/main/java/ir/aut/todo
 ├── Main.java            start-up: connects the parts
 ├── DemoData.java        sample data for --demo
-├── cli                  menu, questions and answers
+├── cli                  screens, questions and answers
 ├── service              the user stories and who may do what
 ├── repository           interfaces for data access, with their contracts
 │   └── memory           in-memory implementations

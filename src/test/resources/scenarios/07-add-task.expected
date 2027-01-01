@@ -1,9 +1,8 @@
 === To-Do List ===
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # آماده‌سازی: sara وارد می‌شود
@@ -12,178 +11,283 @@ Username: « sara
 Password (at least 8 characters): « password-1
 Account created. You can log in now.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: « 2
 Username: « sara
 Password: « password-1
 You are logged in.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 4
+Choice: « 2
 List name: « خانه
 List 1 created.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: 
 # عنوان خالی و ۸۱ نویسه‌ای رد می‌شوند
-« 7
+« 4
 List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
 Title: «    
 Priority (1 low, 2 medium, 3 high): « 2
 Deadline as YYYY-MM-DD (blank: no deadline): « 
 Error: The task title must have 1 to 80 characters.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 7
-List id: « 1
+Choice: « 2
 Title: « ککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککک
 Priority (1 low, 2 medium, 3 high): « 2
 Deadline as YYYY-MM-DD (blank: no deadline): « 
 Error: The task title must have 1 to 80 characters.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # اولویت نامعتبر رد می‌شود
-« 7
-List id: « 1
+« 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 4
 Deadline as YYYY-MM-DD (blank: no deadline): « 
 Error: The priority must be low, medium or high.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # تاریخ ناموجود، قالب نادرست و مهلت دیروز رد می‌شوند
-« 7
-List id: « 1
+« 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 1
 Deadline as YYYY-MM-DD (blank: no deadline): « 2027-02-30
 Error: Not a valid date; write it like 2027-03-21.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 7
-List id: « 1
+Choice: « 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 1
 Deadline as YYYY-MM-DD (blank: no deadline): « 1405/10/20
 Error: Not a valid date; write it like 2027-03-21.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 7
-List id: « 1
+Choice: « 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 1
 Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-09
 Error: The deadline must be today or later.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # فهرست ناموجود
-« 7
+« 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 4
 List id: « 9
 Error: Item not found
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: 
 # هیچ‌یک از درخواست‌های ردشده چیزی ثبت نکرده است
-« 8
+« 4
 List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 1
 This list is empty.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # مهلت امروز، بدون مهلت، رقم فارسی، عنوان تکراری و عنوان ۸۰ نویسه‌ای پذیرفته می‌شوند
-« 7
-List id: « 1
+« 2
 Title: «   خرید نان  
 Priority (1 low, 2 medium, 3 high): « 1
 Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-10
 Task 1 added.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 7
-List id: « 1
+Choice: « 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 2
 Deadline as YYYY-MM-DD (blank: no deadline): « 
 Task 2 added.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 7
-List id: « 1
+Choice: « 2
 Title: « کککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککک
 Priority (1 low, 2 medium, 3 high): « ۳
 Deadline as YYYY-MM-DD (blank: no deadline): « ۲۰۲۸-۰۲-۲۹
 Task 3 added.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 8
-List id: « 1
+Choice: « 1
 [1] خرید نان | Priority: low | Deadline: 2027-01-10 | Status: not done
 [2] خرید نان | Priority: medium | Deadline: no deadline | Status: not done
 [3] کککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککککک | Priority: high | Deadline: 2028-02-29 | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: « 0
 Goodbye.

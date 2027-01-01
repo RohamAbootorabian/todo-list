@@ -1,9 +1,8 @@
 === To-Do List ===
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # نام کاربری الزامی است، حتی اگر فقط فاصله باشد
@@ -12,10 +11,9 @@ Username: «
 Password (at least 8 characters): « password-1
 Error: A username is required.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # رمز عبور الزامی است
@@ -24,10 +22,9 @@ Username: « sara
 Password (at least 8 characters): « 
 Error: A password is required.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # رمز عبور ۷ نویسه‌ای رد می‌شود
@@ -36,10 +33,9 @@ Username: « sara
 Password (at least 8 characters): « 1234567
 Error: The password must have at least 8 characters.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # رمز عبور ۸ نویسه‌ای پذیرفته می‌شود و فاصله‌های دو سر نام حذف می‌شوند
@@ -48,10 +44,9 @@ Username: «   sara
 Password (at least 8 characters): « 12345678
 Account created. You can log in now.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # نام تکراری پس از حذف فاصله‌ها رد می‌شود
@@ -60,10 +55,9 @@ Username: «  sara
 Password (at least 8 characters): « another-password
 Error: This username is already taken.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # رمز حساب اول با ثبت‌نام ردشده عوض نشده است
@@ -72,22 +66,14 @@ Username: « sara
 Password: « 12345678
 You are logged in.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
-0) Exit
-Choice: 
-# کاربر واردشده مهمان نیست و نمی‌تواند ثبت‌نام کند
-« 1
-Username: « ali
-Password (at least 8 characters): « password-1
-Error: Log out of the current account first.
-
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: « 0
 Goodbye.

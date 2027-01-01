@@ -4,10 +4,10 @@ import ir.aut.todo.model.ListName;
 import ir.aut.todo.model.Task;
 
 /**
- * An overdue task together with the name of the list it is in.
+ * A task together with the name of the list it is in, for views that cover several lists.
  *
  * @param task the task
  * @param listName the name of its list
  */
-public record OverdueTask(Task task, ListName listName) {
+public record ListedTask(Task task, ListName listName) {
 }

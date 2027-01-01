@@ -23,7 +23,6 @@ package service #EEF3FB {
     + logIn(String, String): void
     + logOut(): void
     + register(String, String): void
-    + requireLogin(): void
   }
   class TaskListService {
     - lists: TaskListRepository
@@ -46,12 +45,13 @@ package service #EEF3FB {
     + getTask(TaskId): Task
     + viewTasks(ListId): List<Task>
   }
-  class OverdueService {
+  class TaskReportService {
     - clock: Clock
     - lists: TaskListRepository
     - session: Session
     - tasks: TaskRepository
-    + viewOverdueTasks(): List<OverdueTask>
+    + viewOpenTasks(): List<ListedTask>
+    + viewOverdueTasks(): List<ListedTask>
   }
   class Session {
     - user: Optional<User>
@@ -69,7 +69,7 @@ package service #EEF3FB {
     - list: TaskList
     - openTasks: long
   }
-  class OverdueTask <<record>> {
+  class ListedTask <<record>> {
     - listName: ListName
     - task: Task
   }
@@ -110,13 +110,13 @@ TaskListService --> Session
 TaskService --> TaskRepository
 TaskService --> TaskListRepository
 TaskService --> Session
-OverdueService --> TaskListRepository
-OverdueService --> TaskRepository
-OverdueService --> Session
+TaskReportService --> TaskListRepository
+TaskReportService --> TaskRepository
+TaskReportService --> Session
 TaskListService ..> ListOverview : returns
-OverdueService ..> OverdueTask : returns
+TaskReportService ..> ListedTask : returns
 
 TaskListService -[hidden]right- AccountService
 AccountService -[hidden]down- TaskService
-TaskListService -[hidden]down- OverdueService
+TaskListService -[hidden]down- TaskReportService
 @enduml

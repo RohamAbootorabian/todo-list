@@ -17,7 +17,7 @@ class DemoDataTest {
     void demoAccountHasOverdueTasks() {
         ByteArrayOutputStream screen = new ByteArrayOutputStream();
         Main.createCli(
-                new ByteArrayInputStream("2\ndemo\ndemo1234\n12\n0\n".getBytes(StandardCharsets.UTF_8)),
+                new ByteArrayInputStream("2\ndemo\ndemo1234\n6\n0\n".getBytes(StandardCharsets.UTF_8)),
                 new PrintStream(screen, true, StandardCharsets.UTF_8),
                 Clock.systemUTC(), true).run();
 
