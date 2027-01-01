@@ -1,0 +1,54 @@
+@startuml 04-component-diagram
+title To-Do List — Component Diagram
+' One component per package; the package repository holds only interfaces and their error.
+' The allowed directions are checked by ArchitectureTest.
+
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam nodesep 60
+skinparam ranksep 50
+skinparam ComponentBackgroundColor #EEF3FB
+skinparam ComponentBorderColor #4A6FA5
+skinparam InterfaceBackgroundColor #FDF6E8
+skinparam InterfaceBorderColor #C99A2E
+skinparam ArrowColor #2C4A73
+
+component "Main\n(start-up)" as main
+component "cli" as cli
+component "service" as service
+component "repository.memory" as memory
+component "security" as security
+component "model" as model
+
+package "repository" #FFFDF7 {
+  interface "UserRepository" as users
+  interface "TaskListRepository" as lists
+  interface "TaskRepository" as tasks
+  interface "TaskCounts" as counts
+}
+interface "PasswordHasher\n(declared in service)" as hasher
+
+main ..> cli : creates
+main ..> service : creates
+main ..> memory : creates
+main ..> security : creates
+
+cli --> service : calls
+
+service --( users
+service --( lists
+service --( tasks
+service --( counts
+service --( hasher
+
+users -- memory
+lists -- memory
+tasks -- memory
+counts -- memory
+hasher -- security
+
+cli ..> model
+service ..> model
+memory ..> model
+security ..> model
+@enduml
