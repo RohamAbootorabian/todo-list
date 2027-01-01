@@ -1,5 +1,7 @@
 @startuml 00-domain-model
 title To-Do List — Domain Model
+' Members are compared with the code by ClassDiagramTest.
+' PersianDigits, TrimmedText and the exceptions only support these types.
 
 skinparam shadowing false
 skinparam classAttributeIconSize 0
@@ -100,10 +102,14 @@ enum Priority <<enumeration>> {
   LOW
   MEDIUM
   HIGH
+  - label: String
+  + label(): String
 }
 enum TaskStatus <<enumeration>> {
   OPEN
   DONE
+  - label: String
+  + label(): String
 }
 
 User "1" -right- "0..*" TaskList : owns >
