@@ -16,7 +16,7 @@ start
 :Choose 9, edit a task;
 |#F3EEFA|cli|
 if (Is anyone logged in?) then (no)
-  :Show "log in first";
+  :Show "Log in first";
   stop
 else (yes)
 endif
@@ -29,7 +29,7 @@ endif
 that its list belongs to the user;
 if (Found and owned?) then (no)
   |cli|
-  :Show "مورد یافت نشد";
+  :Show "Item not found";
   stop
 else (yes)
 endif
@@ -52,7 +52,8 @@ endif
 |#EFF7EF|model|
 if (Is the task open?) then (no)
   |cli|
-  :Show "only an open task can be edited";
+  :Show "Only a task that is
+not done can be edited";
   stop
 else (yes)
 endif
@@ -60,7 +61,8 @@ endif
 if (Is there a new deadline
 before today?) then (yes)
   |cli|
-  :Show "today or later";
+  :Show "The deadline must
+be today or later";
   stop
 else (no)
 endif

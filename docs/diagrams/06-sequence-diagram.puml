@@ -29,7 +29,7 @@ deactivate AccountService
 
 TodoCli -> ListMenu : deleteList()
 activate ListMenu
-User <-- ListMenu : «شناسهٔ فهرست»
+User <-- ListMenu : "List id"
 User -> ListMenu : id
 ListMenu -> TaskListService : deleteList(id)
 activate TaskListService
@@ -40,17 +40,17 @@ TaskListService <-- TaskListRepository : Optional<TaskList>
 
 alt empty: the list is missing or someone else's
   TodoCli <-- TaskListService : NotFoundException
-  User <-- TodoCli : «مورد یافت نشد»
+  User <-- TodoCli : "Item not found"
 else found
   TaskListService -> TaskCounts : countAll(id)
   TaskListService <-- TaskCounts : count
   alt count > 0
     TodoCli <-- TaskListService : RuleViolationException
-    User <-- TodoCli : «فهرست خالی نیست…»
+    User <-- TodoCli : "The list is not empty…"
   else count = 0
     TaskListService -> TaskListRepository : delete(id)
     ListMenu <-- TaskListService
-    User <-- ListMenu : «فهرست حذف شد.»
+    User <-- ListMenu : "List deleted."
   end
 end
 deactivate TaskListService
