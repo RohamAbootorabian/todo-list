@@ -30,7 +30,6 @@ class User <<entity>> {
 
 class TaskList <<entity>> {
   - id: ListId
-  - ownerId: UserId
   - name: ListName
   + id(): ListId
   + ownerId(): UserId
@@ -62,10 +61,12 @@ class UserId <<value object>> {
   - value: long
 }
 class ListId <<value object>> {
-  - value: long
+  - owner: UserId
+  - number: long
 }
 class TaskId <<value object>> {
-  - value: long
+  - owner: UserId
+  - number: long
 }
 class Username <<value object>> {
   - value: String
@@ -131,6 +132,8 @@ Task "1" *-- "1" TaskStatus
 TaskEdit ..> Task : changes
 TaskEdit "1" *-- "1" DeadlineChange
 
+note bottom of ListId : number from 1\nfor every owner
+note bottom of TaskId : number from 1\nfor every owner
 note bottom of Username : trimmed, not blank,\nunique in the system
 note bottom of Password : at least 8 characters,\nnever stored
 note bottom of ListName : trimmed, 1–40 characters,\nunique per owner

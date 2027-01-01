@@ -3,25 +3,28 @@ package ir.aut.todo.repository;
 import ir.aut.todo.model.ListId;
 import ir.aut.todo.model.Task;
 import ir.aut.todo.model.TaskId;
+import ir.aut.todo.model.UserId;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Where tasks are kept.
  *
- * <p>A task does not know its owner, so the caller checks the owner of its list. Arguments
+ * <p>The caller checks that the task or list belongs to the user who asks. Arguments
  * are never null. Every method throws {@link DataAccessException} when the storage cannot
  * be reached, and then changes nothing.
  */
 public interface TaskRepository {
 
     /**
-     * Gives out an identity for a new task.
+     * Gives out an identity for a new task. The numbers of each owner start at 1.
      *
-     * @return an identity greater than any returned before, also after tasks are deleted
+     * @param owner whose task it will be
+     * @return an identity with a number greater than any returned before for this owner,
+     *         also after tasks are deleted
      * @throws DataAccessException if the storage cannot be reached
      */
-    TaskId nextId();
+    TaskId nextId(UserId owner);
 
     /**
      * Stores a task, replacing the one with the same id if there is one.

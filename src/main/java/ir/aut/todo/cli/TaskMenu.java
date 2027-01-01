@@ -43,7 +43,7 @@ public final class TaskMenu implements MenuSection {
         String deadline = console.ask("Deadline as YYYY-MM-DD (blank: no deadline)");
         Task task = tasks.addTask(openedListId(), title, InputParser.priority(priority),
                 InputParser.deadline(deadline));
-        console.show("Task " + task.id().value() + " added.");
+        console.show("Task " + task.id().number() + " added.");
     }
 
     private void viewTasks() {
@@ -95,7 +95,7 @@ public final class TaskMenu implements MenuSection {
         return openedList.current().orElseThrow().id();
     }
 
-    private TaskId askTaskId() {
-        return InputParser.taskId(console.ask("Task id"));
+    private long askTaskId() {
+        return InputParser.id(console.ask("Task id"));
     }
 }

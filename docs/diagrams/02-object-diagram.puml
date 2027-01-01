@@ -17,34 +17,32 @@ object "sara: User" as user1 {
   passwordHash = PasswordHash("…")
 }
 object "home: TaskList" as list1 {
-  id = ListId(1)
-  ownerId = UserId(1)
+  id = ListId(UserId(1), 1)
   name = ListName("Home")
 }
 object "university: TaskList" as list2 {
-  id = ListId(2)
-  ownerId = UserId(1)
+  id = ListId(UserId(1), 2)
   name = ListName("University")
 }
 object "bill: Task" as task1 {
-  id = TaskId(1)
-  listId = ListId(1)
+  id = TaskId(UserId(1), 1)
+  listId = ListId(UserId(1), 1)
   title = TaskTitle("Pay the bill")
   priority = HIGH
   deadline = Deadline(2027-01-12)
   status = OPEN
 }
 object "homework: Task" as task2 {
-  id = TaskId(2)
-  listId = ListId(2)
+  id = TaskId(UserId(1), 2)
+  listId = ListId(UserId(1), 2)
   title = TaskTitle("Design homework")
   priority = MEDIUM
   deadline = Deadline(2027-01-11)
   status = DONE
 }
 object "bread: Task" as task3 {
-  id = TaskId(3)
-  listId = ListId(1)
+  id = TaskId(UserId(1), 3)
+  listId = ListId(UserId(1), 1)
   title = TaskTitle("Buy bread")
   priority = LOW
   deadline = empty

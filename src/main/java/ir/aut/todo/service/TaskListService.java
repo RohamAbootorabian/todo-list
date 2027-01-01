@@ -30,7 +30,7 @@ public final class TaskListService {
         if (lists.findByOwner(owner).stream().anyMatch(list -> list.name().equals(listName))) {
             throw new RuleViolationException("You already have a list with this name.");
         }
-        TaskList list = new TaskList(lists.nextId(), owner, listName);
+        TaskList list = new TaskList(lists.nextId(owner), listName);
         lists.save(list);
         return list;
     }
@@ -44,14 +44,16 @@ public final class TaskListService {
     /**
      * Gives one of the current user's lists.
      *
-     * @throws NotFoundException if it does not exist or belongs to someone else
+     * @param number the number of the list among the user's own
+     * @throws NotFoundException if the user has no list with this number
      */
-    public TaskList getList(ListId id) {
-        return lists.findOwned(id, session.requireUser()).orElseThrow(NotFoundException::new);
+    public TaskList getList(long number) {
+        UserId owner = session.requireUser();
+        return lists.findOwned(new ListId(owner, number), owner).orElseThrow(NotFoundException::new);
     }
 
-    public void deleteList(ListId id) {
-        TaskList list = getList(id);
+    public void deleteList(long number) {
+        TaskList list = getList(number);
         if (taskCounts.countAll(list.id()) > 0) {
             throw new RuleViolationException("The list is not empty; delete all of its tasks first.");
         }

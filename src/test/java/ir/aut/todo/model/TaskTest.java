@@ -14,7 +14,7 @@ class TaskTest {
 
     private static final LocalDate TODAY = LocalDate.of(2027, 1, 10);
 
-    private final Task task = Task.create(new TaskId(1), new ListId(1), new TaskTitle("bread"),
+    private final Task task = Task.create(new TaskId(new UserId(1), 1), new ListId(new UserId(1), 1), new TaskTitle("bread"),
             Priority.LOW, Optional.of(new Deadline(TODAY)));
 
     @Test
