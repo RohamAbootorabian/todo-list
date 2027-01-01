@@ -1,0 +1,63 @@
+@startuml 02-object-diagram
+title To-Do List — Object Diagram: 13 January 2027, Sara is logged in
+' The objects that ObjectDiagramTest builds through the services and compares with this file.
+
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam ObjectBackgroundColor #EEF3FB
+skinparam ObjectBorderColor #4A6FA5
+skinparam NoteBackgroundColor #FDF6E8
+skinparam NoteBorderColor #C99A2E
+
+object "session: Session" as session
+object "sara: User" as user1 {
+  id = UserId(1)
+  username = Username("sara")
+  passwordHash = PasswordHash("…")
+}
+object "home: TaskList" as list1 {
+  id = ListId(1)
+  ownerId = UserId(1)
+  name = ListName("Home")
+}
+object "university: TaskList" as list2 {
+  id = ListId(2)
+  ownerId = UserId(1)
+  name = ListName("University")
+}
+object "bill: Task" as task1 {
+  id = TaskId(1)
+  listId = ListId(1)
+  title = TaskTitle("Pay the bill")
+  priority = HIGH
+  deadline = Deadline(2027-01-12)
+  status = OPEN
+}
+object "homework: Task" as task2 {
+  id = TaskId(2)
+  listId = ListId(2)
+  title = TaskTitle("Design homework")
+  priority = MEDIUM
+  deadline = Deadline(2027-01-11)
+  status = DONE
+}
+object "bread: Task" as task3 {
+  id = TaskId(3)
+  listId = ListId(1)
+  title = TaskTitle("Buy bread")
+  priority = LOW
+  deadline = empty
+  status = OPEN
+}
+
+session --> user1 : user
+user1 -- list1 : owns
+user1 -- list2 : owns
+list1 -- task1 : contains
+list1 -- task3 : contains
+list2 -- task2 : contains
+
+note bottom of task1 : overdue: open, due yesterday
+note bottom of task2 : not overdue: done
+@enduml
