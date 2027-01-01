@@ -5,16 +5,20 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import ir.aut.todo.model.DeadlineChange;
 import ir.aut.todo.model.ListId;
 import ir.aut.todo.model.Priority;
+import ir.aut.todo.model.RuleViolationException;
 import ir.aut.todo.model.TaskEdit;
 import ir.aut.todo.model.TaskId;
 import ir.aut.todo.model.TaskStatus;
 import ir.aut.todo.repository.memory.InMemoryTaskListRepository;
 import ir.aut.todo.repository.memory.InMemoryTaskRepository;
+import ir.aut.todo.repository.memory.InMemoryUserRepository;
+import ir.aut.todo.security.Pbkdf2PasswordHasher;
 import java.time.Clock;
 import java.util.Optional;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.function.Executable;
 
@@ -29,29 +33,43 @@ class AccessControlTest {
     private final Clock clock = Clock.systemUTC();
     private final TaskListService lists = new TaskListService(listData, taskData, guest);
     private final TaskService tasks = new TaskService(taskData, listData, guest, clock);
-    private final OverdueService overdue = new OverdueService(listData, taskData, guest, clock);
+    private final TaskReportService reports =
+            new TaskReportService(listData, taskData, guest, clock);
 
     @TestFactory
-    @DisplayName("Story 3: a guest cannot use stories 4 to 12")
+    @DisplayName("Story 3: a guest cannot use stories 4 to 12 or see unfinished tasks")
     Stream<DynamicTest> guestIsTurnedAway() {
         ListId list = new ListId(1);
         TaskId task = new TaskId(1);
         TaskEdit edit = new TaskEdit(Optional.empty(), Optional.empty(), DeadlineChange.keep());
         return Stream.of(
-                refused("4 create list", () -> lists.createList("home")),
-                refused("5 view lists", lists::viewLists),
-                refused("6 delete list", () -> lists.deleteList(list)),
-                refused("7 add task",
+                refused("Story 4 create list", () -> lists.createList("home")),
+                refused("Story 5 view lists", lists::viewLists),
+                refused("Story 6 delete list", () -> lists.deleteList(list)),
+                refused("Story 7 add task",
                         () -> tasks.addTask(list, "bread", Priority.LOW, Optional.empty())),
-                refused("8 view tasks", () -> tasks.viewTasks(list)),
-                refused("9 edit task", () -> tasks.editTask(task, edit)),
-                refused("10 change status", () -> tasks.changeStatus(task, TaskStatus.DONE)),
-                refused("11 delete task", () -> tasks.deleteTask(task)),
-                refused("12 view overdue tasks", overdue::viewOverdueTasks));
+                refused("Story 8 view tasks", () -> tasks.viewTasks(list)),
+                refused("Story 9 edit task", () -> tasks.editTask(task, edit)),
+                refused("Story 10 change status", () -> tasks.changeStatus(task, TaskStatus.DONE)),
+                refused("Story 11 delete task", () -> tasks.deleteTask(task)),
+                refused("Story 12 view overdue tasks", reports::viewOverdueTasks),
+                refused("view unfinished tasks", reports::viewOpenTasks));
+    }
+
+    @Test
+    @DisplayName("Stories 1 and 2: a logged-in user has to log out before registering or logging in")
+    void userIsNotAGuest() {
+        Session session = new Session();
+        AccountService accounts = new AccountService(
+                new InMemoryUserRepository(), new Pbkdf2PasswordHasher(), session);
+        accounts.register("sara", "password-1");
+        accounts.logIn("sara", "password-1");
+        assertThrows(RuleViolationException.class, () -> accounts.register("ali", "password-1"));
+        assertThrows(RuleViolationException.class, () -> accounts.logIn("sara", "password-1"));
     }
 
     private static DynamicTest refused(String story, Executable operation) {
-        return DynamicTest.dynamicTest("Story " + story,
+        return DynamicTest.dynamicTest(story,
                 () -> assertThrows(NotLoggedInException.class, operation));
     }
 }

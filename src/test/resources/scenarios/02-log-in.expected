@@ -1,19 +1,17 @@
 === To-Do List ===
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: « 1
 Username: « sara
 Password (at least 8 characters): « password-1
 Account created. You can log in now.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # رمز نادرست: کاربر مهمان می‌ماند
@@ -22,10 +20,9 @@ Username: « sara
 Password: « wrong-password
 Error: Wrong username or password.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # نام ناموجود همان پیام را می‌گیرد
@@ -34,20 +31,18 @@ Username: « nobody
 Password: « password-1
 Error: Wrong username or password.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
-# پس از خطا هنوز دسترسی به فهرست‌ها نیست
-« 5
-Error: Log in first.
+# پس از خطا کاربر در صفحهٔ خوش‌آمد می‌ماند و گزینهٔ فهرست‌ها را ندارد
+« 3
+Error: there is no such option.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # ورود درست
@@ -56,30 +51,26 @@ Username: «  sara
 Password: « password-1
 You are logged in.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 5
+Choice: « 1
 You have no lists yet.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
-0) Exit
-Choice: 
-# ورود دوباره بدون خروج رد می‌شود
-« 2
-Username: « sara
-Password: « password-1
-Error: Log out of the current account first.
-
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: « 0
 Goodbye.

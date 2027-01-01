@@ -1,10 +1,13 @@
 package ir.aut.todo;
 
-import ir.aut.todo.cli.AccountMenu;
 import ir.aut.todo.cli.Console;
 import ir.aut.todo.cli.ListMenu;
+import ir.aut.todo.cli.Navigation;
+import ir.aut.todo.cli.OpenedList;
 import ir.aut.todo.cli.TaskMenu;
 import ir.aut.todo.cli.TodoCli;
+import ir.aut.todo.cli.UserMenu;
+import ir.aut.todo.cli.WelcomeMenu;
 import ir.aut.todo.repository.TaskListRepository;
 import ir.aut.todo.repository.UserRepository;
 import ir.aut.todo.repository.memory.InMemoryTaskListRepository;
@@ -12,10 +15,10 @@ import ir.aut.todo.repository.memory.InMemoryTaskRepository;
 import ir.aut.todo.repository.memory.InMemoryUserRepository;
 import ir.aut.todo.security.Pbkdf2PasswordHasher;
 import ir.aut.todo.service.AccountService;
-import ir.aut.todo.service.OverdueService;
 import ir.aut.todo.service.PasswordHasher;
 import ir.aut.todo.service.Session;
 import ir.aut.todo.service.TaskListService;
+import ir.aut.todo.service.TaskReportService;
 import ir.aut.todo.service.TaskService;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
@@ -64,12 +67,14 @@ public final class Main {
         AccountService accountService = new AccountService(users, hasher, session);
         TaskListService listService = new TaskListService(lists, tasks, session);
         TaskService taskService = new TaskService(tasks, lists, session, clock);
-        OverdueService overdueService = new OverdueService(lists, tasks, session, clock);
+        TaskReportService reportService = new TaskReportService(lists, tasks, session, clock);
 
         Console console = new Console(input, output);
-        return new TodoCli(accountService, List.of(
-                new AccountMenu(accountService, console),
-                new ListMenu(listService, console),
-                new TaskMenu(listService, taskService, overdueService, console)), console);
+        OpenedList openedList = new OpenedList();
+        UserMenu userMenu = new UserMenu(accountService, reportService, openedList, console);
+        return new TodoCli(new Navigation(accountService, openedList,
+                List.of(new WelcomeMenu(accountService, console)),
+                List.of(new ListMenu(listService, openedList, console), userMenu),
+                List.of(new TaskMenu(taskService, openedList, console), userMenu)), console);
     }
 }

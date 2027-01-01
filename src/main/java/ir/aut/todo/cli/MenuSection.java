@@ -3,8 +3,8 @@ package ir.aut.todo.cli;
 import java.util.List;
 
 /**
- * A group of menu entries about one subject. A new subject is a new implementation, added
- * where the program is put together; the menu itself does not change.
+ * A group of menu entries about one subject. A screen is made of one or more of them. A new
+ * subject is a new implementation, added to a screen where the program is put together.
  */
 public interface MenuSection {
 

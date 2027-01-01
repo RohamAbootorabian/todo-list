@@ -13,14 +13,9 @@ skinparam ArrowColor #2C4A73
 
 |#FAFAFA|User|
 start
-:Choose 9, edit a task;
+:Log in, open a list
+and choose "Edit task";
 |#F3EEFA|cli|
-if (Is anyone logged in?) then (no)
-  :Show "Log in first";
-  stop
-else (yes)
-endif
-|cli|
 :Ask for the task id;
 |User|
 :Type the id;

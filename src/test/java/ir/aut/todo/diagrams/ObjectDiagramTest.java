@@ -13,7 +13,7 @@ import ir.aut.todo.repository.memory.InMemoryTaskRepository;
 import ir.aut.todo.repository.memory.InMemoryUserRepository;
 import ir.aut.todo.security.Pbkdf2PasswordHasher;
 import ir.aut.todo.service.AccountService;
-import ir.aut.todo.service.OverdueService;
+import ir.aut.todo.service.TaskReportService;
 import ir.aut.todo.service.Session;
 import ir.aut.todo.service.TaskListService;
 import ir.aut.todo.service.TaskService;
@@ -76,8 +76,8 @@ class ObjectDiagramTest {
         assertEquals(values(homework), drawn("task2"));
         assertEquals(values(bread), drawn("task3"));
 
-        OverdueService overdue =
-                new OverdueService(listData, taskData, session, on("2027-01-13"));
+        TaskReportService overdue =
+                new TaskReportService(listData, taskData, session, on("2027-01-13"));
         assertEquals(List.of(bill),
                 overdue.viewOverdueTasks().stream().map(item -> item.task()).toList());
     }

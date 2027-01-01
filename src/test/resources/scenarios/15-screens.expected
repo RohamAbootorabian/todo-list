@@ -1,0 +1,324 @@
+=== To-Do List ===
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: 
+# برنامه با ثبت‌نام و ورود شروع می‌شود و پیش از ورود گزینهٔ دیگری نیست
+« 3
+Error: there is no such option.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: « abc
+Error: there is no such option.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: « 
+Error: there is no such option.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: 
+# آماده‌سازی: sara وارد می‌شود
+« 1
+Username: « sara
+Password (at least 8 characters): « password-1
+Account created. You can log in now.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: « 2
+Username: « sara
+Password: « password-1
+You are logged in.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: 
+# فهرست ناموجود باز نمی‌شود و کاربر در صفحهٔ فهرست‌ها می‌ماند
+« 4
+List id: « 1
+Error: Item not found
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 4
+List id: « abc
+Error: Item not found
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 2
+List name: « خانه
+List 1 created.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 2
+List name: « دانشگاه
+List 2 created.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: 
+# باز کردن فهرست، بازگشت و باز کردن فهرست دیگر؛ گزینه‌ها با رقم فارسی هم پذیرفته می‌شوند
+« ۴
+List id: « ۱
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « خرید نان
+Priority (1 low, 2 medium, 3 high): « 1
+Deadline as YYYY-MM-DD (blank: no deadline): « 
+Task 1 added.
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 4
+List id: « 2
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 1
+This list is empty.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: 
+# کار فهرست دیگرِ خود کاربر با شناسه‌اش در دسترس است، چون «همهٔ کارهای انجام‌نشده» آن را نشان می‌دهد
+« 7
+[1] خرید نان | Priority: low | Deadline: no deadline | Status: not done | List: خانه
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 4
+Task id: « 1
+New status (1 done, 2 not done): « 1
+Status changed.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 7
+You have no unfinished tasks.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: 
+# خروج از داخل یک فهرست، آن را می‌بندد و کاربر بعدی از صفحهٔ فهرست‌ها شروع می‌کند
+« 9
+You are logged out.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: 
+# آماده‌سازی: ali وارد می‌شود
+« 1
+Username: « ali
+Password (at least 8 characters): « password-1
+Account created. You can log in now.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: « 2
+Username: « ali
+Password: « password-1
+You are logged in.
+
+--- Your lists | User: ali ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 1
+You have no lists yet.
+
+--- Your lists | User: ali ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 7
+You are logged out.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: 
+# خود کاربر هم پس از ورود دوباره از صفحهٔ فهرست‌ها شروع می‌کند
+« 2
+Username: « sara
+Password: « password-1
+You are logged in.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 1
+[1] خانه | Remaining tasks: 0
+[2] دانشگاه | Remaining tasks: 0
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: 
+# گزینهٔ بیرون از بازه رد می‌شود
+« 8
+Error: there is no such option.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 0
+Goodbye.

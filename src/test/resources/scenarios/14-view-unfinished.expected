@@ -1,0 +1,380 @@
+=== To-Do List ===
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: 
+# آماده‌سازی: sara وارد می‌شود
+« 1
+Username: « sara
+Password (at least 8 characters): « password-1
+Account created. You can log in now.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: « 2
+Username: « sara
+Password: « password-1
+You are logged in.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: 
+# کار انجام‌نشده‌ای نیست
+« 5
+You have no unfinished tasks.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 2
+List name: « خانه
+List 1 created.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 2
+List name: « دانشگاه
+List 2 created.
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 4
+List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « خرید نان
+Priority (1 low, 2 medium, 3 high): « 1
+Deadline as YYYY-MM-DD (blank: no deadline): « 
+Task 1 added.
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « پرداخت قبض
+Priority (1 low, 2 medium, 3 high): « 3
+Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-15
+Task 2 added.
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « شستن ماشین
+Priority (1 low, 2 medium, 3 high): « 1
+Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-11
+Task 3 added.
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 4
+List id: « 2
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « مطالعه
+Priority (1 low, 2 medium, 3 high): « 1
+Deadline as YYYY-MM-DD (blank: no deadline): « 
+Task 4 added.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « تمرین طراحی
+Priority (1 low, 2 medium, 3 high): « 2
+Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-15
+Task 5 added.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
+Title: « ثبت‌نام آزمون
+Priority (1 low, 2 medium, 3 high): « 3
+Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-12
+Task 6 added.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: 
+# کار انجام‌شده نمایش داده نمی‌شود
+« 4
+Task id: « 6
+New status (1 done, 2 not done): « 1
+Status changed.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: 
+# از صفحهٔ کارها: همهٔ فهرست‌ها، نزدیک‌ترین مهلت اول، بدون مهلت آخر، مهلت برابر به ترتیب شناسه
+« 7
+[3] شستن ماشین | Priority: low | Deadline: 2027-01-11 | Status: not done | List: خانه
+[2] پرداخت قبض | Priority: high | Deadline: 2027-01-15 | Status: not done | List: خانه
+[5] تمرین طراحی | Priority: medium | Deadline: 2027-01-15 | Status: not done | List: دانشگاه
+[1] خرید نان | Priority: low | Deadline: no deadline | Status: not done | List: خانه
+[4] مطالعه | Priority: low | Deadline: no deadline | Status: not done | List: دانشگاه
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: 
+# کار عقب‌افتاده هم انجام‌نشده است؛ از صفحهٔ فهرست‌ها همان نتیجه دیده می‌شود
+
+@today 2027-01-13
+« 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 5
+[3] شستن ماشین | Priority: low | Deadline: 2027-01-11 | Status: not done | List: خانه
+[2] پرداخت قبض | Priority: high | Deadline: 2027-01-15 | Status: not done | List: خانه
+[5] تمرین طراحی | Priority: medium | Deadline: 2027-01-15 | Status: not done | List: دانشگاه
+[1] خرید نان | Priority: low | Deadline: no deadline | Status: not done | List: خانه
+[4] مطالعه | Priority: low | Deadline: no deadline | Status: not done | List: دانشگاه
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: 
+# کاری که به انجام‌نشده برگردد دوباره دیده می‌شود
+« 4
+List id: « 2
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 4
+Task id: « 6
+New status (1 done, 2 not done): « 2
+Status changed.
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 7
+[3] شستن ماشین | Priority: low | Deadline: 2027-01-11 | Status: not done | List: خانه
+[6] ثبت‌نام آزمون | Priority: high | Deadline: 2027-01-12 | Status: not done | List: دانشگاه
+[2] پرداخت قبض | Priority: high | Deadline: 2027-01-15 | Status: not done | List: خانه
+[5] تمرین طراحی | Priority: medium | Deadline: 2027-01-15 | Status: not done | List: دانشگاه
+[1] خرید نان | Priority: low | Deadline: no deadline | Status: not done | List: خانه
+[4] مطالعه | Priority: low | Deadline: no deadline | Status: not done | List: دانشگاه
+
+--- Tasks of list: دانشگاه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: 
+# کار کاربر دیگر دیده نمی‌شود
+« 9
+You are logged out.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: 
+# آماده‌سازی: ali وارد می‌شود
+« 1
+Username: « ali
+Password (at least 8 characters): « password-1
+Account created. You can log in now.
+
+--- Welcome ---
+1) Register
+2) Log in
+0) Exit
+Choice: « 2
+Username: « ali
+Password: « password-1
+You are logged in.
+
+--- Your lists | User: ali ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 5
+You have no unfinished tasks.
+
+--- Your lists | User: ali ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 0
+Goodbye.
