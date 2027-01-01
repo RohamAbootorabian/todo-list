@@ -1,0 +1,22 @@
+# Build output
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# macOS
+.DS_Store
+
+# Intermediate files of the documentation tools
+*.rtl.html
+__pycache__/
+.behaviour-check/
+
+# The course's own assignment sheet is not ours to publish
+midterim.pdf
