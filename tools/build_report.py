@@ -51,7 +51,7 @@ code { font-family: 'SF Mono', Menlo, 'SF Arabic', 'Geeza Pro', Tahoma, monospac
        border-radius: 4px; unicode-bidi: plaintext; }
 /* A code block is source, so it reads left to right even on an RTL page. */
 pre { direction: ltr; text-align: left; background: #f6f8fa; padding: 12px 14px;
-      border: 1px solid #e3e8ef; border-radius: 6px; overflow-x: auto;
+      border: 1px solid #e3e8ef; border-radius: 6px; white-space: pre-wrap;
       font-size: 9.5pt; line-height: 1.55; page-break-inside: avoid; }
 pre code { background: none; padding: 0; unicode-bidi: plaintext; }
 hr { border: none; border-top: 1px solid #dde2e9; margin: 22px 0; }

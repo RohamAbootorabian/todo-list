@@ -42,7 +42,7 @@ public final class Session {
      */
     void requireGuest() {
         if (user.isPresent()) {
-            throw new RuleViolationException("ابتدا از حساب فعلی خارج شوید.");
+            throw new RuleViolationException("Log out of the current account first.");
         }
     }
 }

@@ -2,7 +2,8 @@
 
 A command-line to-do list in Java with accounts, lists and tasks. It was built for the
 individual practical midterm of the Software Design Principles course at Amirkabir
-University of Technology. The program speaks Persian.
+University of Technology. Names and titles can be typed in any
+language, Persian included.
 
 **Amirmahdi Abootorabian — 40313001**
 
@@ -36,8 +37,9 @@ mvn test                          # all tests
 sh tools/compare_behaviour.sh     # the version before the redesign against this one
 ```
 
-The second command plays 13 scripted sessions on the tag `v1-initial` and on the current
-code, and compares the screens. It needs the full Git history, which a normal clone has.
+The second command plays 13 scripted sessions on the initial version and on the current
+code, and compares the screens. The initial version is the tag `v1-initial`; the script uses
+`v1-initial-en`, the same code with its texts in English. It needs the full Git history, which a normal clone has.
 
 ## Structure
 

@@ -38,7 +38,7 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        // UTF-8 no matter what the terminal's default is, because the text is Persian.
+        // UTF-8 no matter what the terminal's default is, because names and titles may be Persian.
         PrintStream screen = new PrintStream(
                 new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
         boolean demo = List.of(args).contains(DEMO_OPTION);

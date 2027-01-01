@@ -22,9 +22,9 @@ class DemoDataTest {
                 Clock.systemUTC(), true).run();
 
         String shown = screen.toString(StandardCharsets.UTF_8);
-        int oldest = shown.indexOf("[2] تحویل تمرین");
-        int newest = shown.indexOf("[1] پرداخت قبض");
+        int oldest = shown.indexOf("[2] Submit the");
+        int newest = shown.indexOf("[1] Pay the");
         assertTrue(oldest > 0 && newest > oldest);
-        assertTrue(!shown.contains("خرید نان") && !shown.contains("ثبت‌نام آزمون"));
+        assertTrue(!shown.contains("Buy bread") && !shown.contains("Register for the exam"));
     }
 }

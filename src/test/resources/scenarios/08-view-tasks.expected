@@ -1,108 +1,108 @@
-=== مدیریت کارهای روزانه ===
+=== To-Do List ===
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # آماده‌سازی: sara وارد می‌شود
 « 1
-نام کاربری: « sara
-رمز عبور (دست‌کم ۸ نویسه): « password-1
-حساب ساخته شد. اکنون وارد شوید.
+Username: « sara
+Password (at least 8 characters): « password-1
+Account created. You can log in now.
 
-کاربر: مهمان
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 2
-نام کاربری: « sara
-رمز عبور: « password-1
-وارد شدید.
+User: guest
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 2
+Username: « sara
+Password: « password-1
+You are logged in.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 4
-نام فهرست: « خانه
-فهرست با شناسهٔ 1 ساخته شد.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 4
+List name: « خانه
+List 1 created.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # فهرست خالی پیام دارد
 « 8
-شناسهٔ فهرست: « 1
-این فهرست خالی است.
+List id: « 1
+This list is empty.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # همهٔ مشخصات کار نمایش داده می‌شود
 « 7
-شناسهٔ فهرست: « 1
-عنوان: « خرید نان
-اولویت (1 کم، 2 متوسط، 3 زیاد): « 3
-مهلت به شکل YYYY-MM-DD (خالی: بدون مهلت): « 2027-01-15
-کار با شناسهٔ 1 افزوده شد.
+List id: « 1
+Title: « خرید نان
+Priority (1 low, 2 medium, 3 high): « 3
+Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-15
+Task 1 added.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 7
-شناسهٔ فهرست: « 1
-عنوان: « شستن ماشین
-اولویت (1 کم، 2 متوسط، 3 زیاد): « 1
-مهلت به شکل YYYY-MM-DD (خالی: بدون مهلت): « 
-کار با شناسهٔ 2 افزوده شد.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 7
+List id: « 1
+Title: « شستن ماشین
+Priority (1 low, 2 medium, 3 high): « 1
+Deadline as YYYY-MM-DD (blank: no deadline): « 
+Task 2 added.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 10
-شناسهٔ کار: « 2
-وضعیت تازه (1 انجام‌شده، 2 انجام‌نشده): « 1
-وضعیت کار تغییر کرد.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 10
+Task id: « 2
+New status (1 done, 2 not done): « 1
+Status changed.
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 8
-شناسهٔ فهرست: « 1
-[1] خرید نان | اولویت: زیاد | مهلت: 2027-01-15 | وضعیت: انجام‌نشده
-[2] شستن ماشین | اولویت: کم | مهلت: بدون مهلت | وضعیت: انجام‌شده
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 8
+List id: « 1
+[1] خرید نان | Priority: high | Deadline: 2027-01-15 | Status: not done
+[2] شستن ماشین | Priority: low | Deadline: no deadline | Status: done
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: 
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: 
 # فهرست ناموجود
 « 8
-شناسهٔ فهرست: « 7
-خطا: مورد یافت نشد
+List id: « 7
+Error: Item not found
 
-کاربر: sara
-1) ثبت‌نام   2) ورود   3) خروج از حساب
-4) ایجاد فهرست   5) مشاهدهٔ فهرست‌ها   6) حذف فهرست
-7) افزودن کار   8) کارهای یک فهرست   9) ویرایش کار   10) تغییر وضعیت کار   11) حذف کار   12) کارهای عقب‌افتاده
-0) پایان برنامه
-گزینه: « 0
-خدانگهدار.
+User: sara
+1) Register   2) Log in   3) Log out
+4) Create list   5) View lists   6) Delete list
+7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+0) Exit
+Choice: « 0
+Goodbye.

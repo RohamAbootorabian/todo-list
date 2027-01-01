@@ -28,7 +28,7 @@ public final class TaskListService {
         UserId owner = session.requireUser();
         ListName listName = new ListName(name);
         if (lists.findByOwner(owner).stream().anyMatch(list -> list.name().equals(listName))) {
-            throw new RuleViolationException("فهرستی با این نام دارید.");
+            throw new RuleViolationException("You already have a list with this name.");
         }
         TaskList list = new TaskList(lists.nextId(), owner, listName);
         lists.save(list);
@@ -53,7 +53,7 @@ public final class TaskListService {
     public void deleteList(ListId id) {
         TaskList list = getList(id);
         if (taskCounts.countAll(list.id()) > 0) {
-            throw new RuleViolationException("فهرست خالی نیست؛ ابتدا همهٔ کارهای آن را حذف کنید.");
+            throw new RuleViolationException("The list is not empty; delete all of its tasks first.");
         }
         lists.delete(list.id());
     }

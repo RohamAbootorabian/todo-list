@@ -11,7 +11,7 @@ public record Username(String value) {
     public Username {
         value = value == null ? "" : value.strip();
         if (value.isEmpty()) {
-            throw new RuleViolationException("نام کاربری الزامی است.");
+            throw new RuleViolationException("A username is required.");
         }
     }
 }

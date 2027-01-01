@@ -6,7 +6,8 @@
 # Exit code 0 means every transcript is identical.
 set -eu
 
-BEFORE=v1-initial
+# v1-initial with its texts in English and nothing else changed
+BEFORE=v1-initial-en
 WORK=.behaviour-check
 SCENARIOS=$PWD/src/test/resources/scenarios
 

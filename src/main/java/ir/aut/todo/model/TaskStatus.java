@@ -4,8 +4,8 @@ package ir.aut.todo.model;
  * Whether a task still has to be done.
  */
 public enum TaskStatus {
-    OPEN("انجام‌نشده"),
-    DONE("انجام‌شده");
+    OPEN("not done"),
+    DONE("done");
 
     private final String label;
 
