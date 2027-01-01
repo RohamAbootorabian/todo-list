@@ -1,9 +1,8 @@
 === To-Do List ===
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # آماده‌سازی: sara وارد می‌شود
@@ -12,45 +11,71 @@ Username: « sara
 Password (at least 8 characters): « password-1
 Account created. You can log in now.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: « 2
 Username: « sara
 Password: « password-1
 You are logged in.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 4
+Choice: « 2
 List name: « خانه
 List 1 created.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 7
+Choice: « 4
 List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 1
 Deadline as YYYY-MM-DD (blank: no deadline): « 2027-01-15
 Task 1 added.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # تغییر جداگانهٔ عنوان، اولویت و مهلت
-« 9
+« 3
 Task id: « 1
 [1] خرید نان | Priority: low | Deadline: 2027-01-15 | Status: not done
 New title (blank: no change): « خرید شیر
@@ -58,12 +83,18 @@ New priority (1 low, 2 medium, 3 high; blank: no change): «
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 
 Saved: [1] خرید شیر | Priority: low | Deadline: 2027-01-15 | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 9
+Choice: « 3
 Task id: « 1
 [1] خرید شیر | Priority: low | Deadline: 2027-01-15 | Status: not done
 New title (blank: no change): « 
@@ -71,12 +102,18 @@ New priority (1 low, 2 medium, 3 high; blank: no change): « 3
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 
 Saved: [1] خرید شیر | Priority: high | Deadline: 2027-01-15 | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 9
+Choice: « 3
 Task id: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-01-15 | Status: not done
 New title (blank: no change): « 
@@ -84,14 +121,20 @@ New priority (1 low, 2 medium, 3 high; blank: no change): «
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 2027-02-01
 Saved: [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # یک مقدار نامعتبر همهٔ تغییرات را رد می‌کند
-« 9
+« 3
 Task id: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 New title (blank: no change): « عنوان تازه
@@ -99,12 +142,18 @@ New priority (1 low, 2 medium, 3 high; blank: no change): « 1
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 2027-01-09
 Error: The deadline must be today or later.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 9
+Choice: « 3
 Task id: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 New title (blank: no change): « عنوان تازه
@@ -112,12 +161,18 @@ New priority (1 low, 2 medium, 3 high; blank: no change): « 9
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 2027-03-01
 Error: The priority must be low, medium or high.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 9
+Choice: « 3
 Task id: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 New title (blank: no change): «    
@@ -125,12 +180,18 @@ New priority (1 low, 2 medium, 3 high; blank: no change): « 1
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 2027-03-01
 Error: The task title must have 1 to 80 characters.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 9
+Choice: « 3
 Task id: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 New title (blank: no change): « عنوان تازه
@@ -138,25 +199,36 @@ New priority (1 low, 2 medium, 3 high; blank: no change): « 1
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 2027-13-01
 Error: Not a valid date; write it like 2027-03-21.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 8
-List id: « 1
+Choice: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # عنوان کار عقب‌افتاده بدون تغییر مهلتش ویرایش می‌شود
 
 @today 2027-02-05
-« 9
+« 3
 Task id: « 1
 [1] خرید شیر | Priority: high | Deadline: 2027-02-01 | Status: not done
 New title (blank: no change): « خرید شیر و نان
@@ -164,14 +236,20 @@ New priority (1 low, 2 medium, 3 high; blank: no change): «
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 
 Saved: [1] خرید شیر و نان | Priority: high | Deadline: 2027-02-01 | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # حذف مهلت
-« 9
+« 3
 Task id: « 1
 [1] خرید شیر و نان | Priority: high | Deadline: 2027-02-01 | Status: not done
 New title (blank: no change): « 
@@ -179,24 +257,36 @@ New priority (1 low, 2 medium, 3 high; blank: no change): «
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « -
 Saved: [1] خرید شیر و نان | Priority: high | Deadline: no deadline | Status: not done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # کار انجام‌شده قابل ویرایش نیست
-« 10
+« 4
 Task id: « 1
 New status (1 done, 2 not done): « 1
 Status changed.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 9
+Choice: « 3
 Task id: « 1
 [1] خرید شیر و نان | Priority: high | Deadline: no deadline | Status: done
 New title (blank: no change): « عنوان تازه
@@ -204,30 +294,47 @@ New priority (1 low, 2 medium, 3 high; blank: no change): «
 New deadline as YYYY-MM-DD (blank: no change, -: remove it): « 
 Error: Only a task that is not done can be edited.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
-Choice: « 8
-List id: « 1
+Choice: « 1
 [1] خرید شیر و نان | Priority: high | Deadline: no deadline | Status: done
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # کار ناموجود
-« 9
+« 3
 Task id: « 5
 Error: Item not found
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: « 0
 Goodbye.

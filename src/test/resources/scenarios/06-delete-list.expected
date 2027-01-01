@@ -1,9 +1,8 @@
 === To-Do List ===
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: 
 # آماده‌سازی: sara وارد می‌شود
@@ -12,152 +11,287 @@ Username: « sara
 Password (at least 8 characters): « password-1
 Account created. You can log in now.
 
-User: guest
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Welcome ---
+1) Register
+2) Log in
 0) Exit
 Choice: « 2
 Username: « sara
 Password: « password-1
 You are logged in.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 4
+Choice: « 2
 List name: « خانه
 List 1 created.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 4
+Choice: « 2
 List name: « دانشگاه
 List 2 created.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 7
+Choice: « 4
 List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 2
 Title: « خرید نان
 Priority (1 low, 2 medium, 3 high): « 2
 Deadline as YYYY-MM-DD (blank: no deadline): « 
 Task 1 added.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: 
 # فهرست دارای کار انجام‌نشده حذف نمی‌شود
 « 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 3
 List id: « 1
 Error: The list is not empty; delete all of its tasks first.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: 
 # کار انجام‌شده هم مانع حذف است
-« 10
+« 4
+List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 4
 Task id: « 1
 New status (1 done, 2 not done): « 1
 Status changed.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: « 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 3
 List id: « 1
 Error: The list is not empty; delete all of its tasks first.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 5
+Choice: « 1
 [1] خانه | Remaining tasks: 0
 [2] دانشگاه | Remaining tasks: 0
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: 
 # پس از حذف کار، فهرست حذف می‌شود
-« 11
+« 4
+List id: « 1
+
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
+0) Exit
+Choice: « 5
 Task id: « 1
 [1] خرید نان | Priority: medium | Deadline: no deadline | Status: done
 Delete this task? (1 yes, 2 no): « 1
 Task deleted.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Tasks of list: خانه | User: sara ---
+1) View tasks
+2) Add task
+3) Edit task
+4) Change status
+5) Delete task
+6) Back to lists
+7) All unfinished tasks
+8) Overdue tasks
+9) Log out
 0) Exit
 Choice: « 6
+
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
+0) Exit
+Choice: « 3
 List id: « 1
 List deleted.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 5
+Choice: « 1
 [2] دانشگاه | Remaining tasks: 0
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: 
 # حذف دوباره و شناسهٔ نادرست
-« 6
+« 3
 List id: « 1
 Error: Item not found
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
-Choice: « 6
+Choice: « 3
 List id: « abc
 Error: Item not found
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: 
 # شناسهٔ فهرست حذف‌شده دوباره استفاده نمی‌شود
-« 4
+« 2
 List name: « سفر
 List 3 created.
 
-User: sara
-1) Register   2) Log in   3) Log out
-4) Create list   5) View lists   6) Delete list
-7) Add task   8) View tasks   9) Edit task   10) Change status   11) Delete task   12) Overdue tasks
+--- Your lists | User: sara ---
+1) View lists
+2) Create list
+3) Delete list
+4) Open list (manage its tasks)
+5) All unfinished tasks
+6) Overdue tasks
+7) Log out
 0) Exit
 Choice: « 0
 Goodbye.

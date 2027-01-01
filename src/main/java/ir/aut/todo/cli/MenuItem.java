@@ -1,12 +1,10 @@
 package ir.aut.todo.cli;
 
 /**
- * One entry of the menu.
+ * One entry of a menu. Its number is its place on the screen, so it is not stored here.
  *
- * @param number what to type to choose it, which is the number of its user story
  * @param title what the menu shows
- * @param needsLogin whether a guest is stopped before the action starts
  * @param action what choosing it does
  */
-public record MenuItem(int number, String title, boolean needsLogin, Runnable action) {
+public record MenuItem(String title, Runnable action) {
 }

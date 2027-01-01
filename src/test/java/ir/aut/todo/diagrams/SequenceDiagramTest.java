@@ -21,7 +21,7 @@ class SequenceDiagramTest {
     private static final Pattern CALL =
             Pattern.compile("(?m)^ *\\w+ -> (\\w+) : (\\w+)\\((.*)\\)$");
     private static final Map<String, String> PACKAGES = Map.of(
-            "ListMenu", "cli", "AccountService", "service", "TaskListService", "service",
+            "ListMenu", "cli", "TaskListService", "service",
             "Session", "service", "TaskListRepository", "repository",
             "TaskCounts", "repository");
 
@@ -29,7 +29,7 @@ class SequenceDiagramTest {
     @DisplayName("The sequence diagram only calls methods that exist")
     void calledMethodsExist() throws IOException, ClassNotFoundException {
         List<MatchResult> calls = CALL.matcher(Files.readString(DIAGRAM)).results().toList();
-        assertEquals(8, calls.size());
+        assertEquals(6, calls.size());
         for (MatchResult call : calls) {
             Class<?> receiver = Class.forName("ir.aut.todo."
                     + PACKAGES.get(call.group(1)) + "." + call.group(1));

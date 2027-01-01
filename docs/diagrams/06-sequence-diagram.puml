@@ -12,21 +12,13 @@ skinparam SequenceGroupBackgroundColor #FDF6E8
 actor User
 participant TodoCli
 participant ListMenu
-participant AccountService
 participant TaskListService
 participant Session
 participant TaskListRepository <<interface>>
 participant TaskCounts <<interface>>
 
-User -> TodoCli : 6
+User -> TodoCli : 3
 activate TodoCli
-TodoCli -> AccountService : requireLogin()
-activate AccountService
-AccountService -> Session : requireUser()
-AccountService <-- Session : userId
-TodoCli <-- AccountService
-deactivate AccountService
-
 TodoCli -> ListMenu : deleteList()
 activate ListMenu
 User <-- ListMenu : "List id"

@@ -4,14 +4,14 @@ import ir.aut.todo.service.AccountService;
 import java.util.List;
 
 /**
- * Registration, login and logout on the screen (stories 1 to 3).
+ * Registration and login, which is all a guest can choose (stories 1 and 2).
  */
-public final class AccountMenu implements MenuSection {
+public final class WelcomeMenu implements MenuSection {
 
     private final AccountService accounts;
     private final Console console;
 
-    public AccountMenu(AccountService accounts, Console console) {
+    public WelcomeMenu(AccountService accounts, Console console) {
         this.accounts = accounts;
         this.console = console;
     }
@@ -19,9 +19,8 @@ public final class AccountMenu implements MenuSection {
     @Override
     public List<MenuItem> items() {
         return List.of(
-                new MenuItem(1, "Register", false, this::register),
-                new MenuItem(2, "Log in", false, this::logIn),
-                new MenuItem(3, "Log out", true, this::logOut));
+                new MenuItem("Register", this::register),
+                new MenuItem("Log in", this::logIn));
     }
 
     private void register() {
@@ -34,10 +33,5 @@ public final class AccountMenu implements MenuSection {
         String username = console.ask("Username");
         accounts.logIn(username, console.ask("Password"));
         console.show("You are logged in.");
-    }
-
-    private void logOut() {
-        accounts.logOut();
-        console.show("You are logged out.");
     }
 }

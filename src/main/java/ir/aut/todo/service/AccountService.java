@@ -47,11 +47,6 @@ public final class AccountService {
         session.close();
     }
 
-    /** Lets the presentation layer stop a guest before it starts asking questions. */
-    public void requireLogin() {
-        session.requireUser();
-    }
-
     public Optional<Username> currentUsername() {
         return session.username();
     }
